@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Send, CheckCircle2, ArrowDown, PenLine, Users, Languages, Camera, Code2, MapPin, HelpCircle } from 'lucide-react';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import styles from './Volunteer.module.css';
+import { sendForm, FORMS_INBOX } from '../../lib/sendForm';
 import volunteerImage from '../../assets/web/volunteer.webp';
 
 const roles = [
@@ -31,29 +32,22 @@ const Volunteer: React.FC = () => {
     e.preventDefault();
     setStatus('submitting');
 
-    const formspreeId = import.meta.env.VITE_FORMSPREE_VOLUNTEER_ID;
-
-    if (formspreeId) {
-      try {
-        const response = await fetch(`https://formspree.io/f/${formspreeId}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData),
-        });
-        if (response.ok) {
-          setStatus('success');
-          setFormData(emptyForm);
-        } else {
-          setStatus('error');
-        }
-      } catch {
-        setStatus('error');
-      }
+    const sent = await sendForm(
+      `Volunteer sign-up: ${formData.name}`,
+      {
+        name: formData.name,
+        email: formData.email,
+        location: formData.location,
+        role: formData.role,
+        message: formData.message,
+      },
+      formData.email,
+    );
+    if (sent) {
+      setStatus('success');
+      setFormData(emptyForm);
     } else {
-      setTimeout(() => {
-        setStatus('success');
-        setFormData(emptyForm);
-      }, 1200);
+      setStatus('error');
     }
   };
 
@@ -139,7 +133,7 @@ const Volunteer: React.FC = () => {
 
                 {status === 'error' && (
                   <p className={styles.errorBanner}>
-                    Something went wrong. Please try again, or email us at info@ofwafrica.org.
+                    Your sign-up didn&apos;t send. Please try again, or email us at <a href={`mailto:${FORMS_INBOX}`}>{FORMS_INBOX}</a>.
                   </p>
                 )}
 

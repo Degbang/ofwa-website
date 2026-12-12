@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { sendForm, FORMS_INBOX } from '../../lib/sendForm';
 import { Link } from 'react-router-dom';
 import {
   Send,
@@ -122,31 +123,22 @@ const Partner: React.FC = () => {
     e.preventDefault();
     setStatus('submitting');
 
-    const formspreeId = import.meta.env.VITE_FORMSPREE_PARTNER_ID;
-
-    if (formspreeId) {
-      try {
-        const response = await fetch(`https://formspree.io/f/${formspreeId}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData),
-        });
-        if (response.ok) {
-          setStatus('success');
-          setFormData({ name: '', email: '', organisation: '', type: 'Corporate Sponsorship', message: '' });
-        } else {
-          setStatus('error');
-        }
-      } catch {
-        setStatus('error');
-      }
+    const sent = await sendForm(
+      `Partnership enquiry: ${formData.organisation || formData.name}`,
+      {
+        name: formData.name,
+        email: formData.email,
+        organisation: formData.organisation,
+        partnership_type: formData.type,
+        message: formData.message,
+      },
+      formData.email,
+    );
+    if (sent) {
+      setStatus('success');
+      setFormData({ name: '', email: '', organisation: '', type: 'Corporate Sponsorship', message: '' });
     } else {
-      // Mock API delay
-      setTimeout(() => {
-        setStatus('success');
-        setFormData({ name: '', email: '', organisation: '', type: 'Corporate Sponsorship', message: '' });
-        setTimeout(() => setStatus('idle'), 4000);
-      }, 1200);
+      setStatus('error');
     }
   };
 
@@ -387,7 +379,7 @@ const Partner: React.FC = () => {
 
                 {status === 'error' && (
                   <div className={styles.errorBanner}>
-                    <p>Something went wrong. Please try submitting again or email us directly at info@ofwafrica.org.</p>
+                    <p>Your enquiry didn&apos;t send. Please try again or email us directly at <a href={`mailto:${FORMS_INBOX}`}>{FORMS_INBOX}</a>.</p>
                   </div>
                 )}
 

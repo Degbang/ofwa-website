@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { sendForm, FORMS_INBOX } from '../../lib/sendForm';
 import {
   Camera,
   CheckCircle2,
@@ -72,35 +73,16 @@ const Contact: React.FC = () => {
     e.preventDefault();
     setStatus('submitting');
 
-    const web3formsId = import.meta.env.VITE_WEB3FORMS_CONTACT_ID;
-    const newFormData = new FormData();
-    newFormData.append('name', formData.name);
-    newFormData.append('email', formData.email);
-    newFormData.append('message', formData.message);
-    newFormData.append('access_key', web3formsId!);
-
-    if (web3formsId) {
-      try {
-        const response = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          body: newFormData,
-        });
-        const data = await response.json();
-        if (data.success) {
-          setStatus('success');
-          setFormData({ name: '', email: '', message: '' });
-        } else {
-          setStatus('error');
-        }
-      } catch {
-        setStatus('error');
-      }
+    const sent = await sendForm(
+      `Contact form: ${formData.name}`,
+      { name: formData.name, email: formData.email, message: formData.message },
+      formData.email,
+    );
+    if (sent) {
+      setStatus('success');
+      setFormData({ name: '', email: '', message: '' });
     } else {
-      setTimeout(() => {
-        setStatus('success');
-        setFormData({ name: '', email: '', message: '' });
-        setTimeout(() => setStatus('idle'), 4000);
-      }, 1500);
+      setStatus('error');
     }
   };
 
@@ -183,7 +165,7 @@ const Contact: React.FC = () => {
 
                 {status === 'error' && (
                   <div className={styles.errorBanner}>
-                    <p>Something went wrong. Please try again or email us directly at info@ofwafrica.org.</p>
+                    <p>Your message didn&apos;t send. Please try again or email us directly at <a href={`mailto:${FORMS_INBOX}`}>{FORMS_INBOX}</a>.</p>
                   </div>
                 )}
 

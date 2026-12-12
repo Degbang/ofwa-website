@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, MapPin, ArrowRight } from 'lucide-react';
 import styles from './HubModal.module.css';
+import { sendForm, FORMS_INBOX } from '../../lib/sendForm';
 
 interface HubItem {
   name: string;
@@ -58,38 +59,19 @@ export const HubModal: React.FC<HubModalProps> = ({ hub, onClose }) => {
     e.preventDefault();
     setStep('submitting');
 
-    const web3formsId = import.meta.env.VITE_WEB3FORMS_CONTACT_ID;
-    const newFormData = new FormData();
-    newFormData.append('name', formData.name);
-    newFormData.append('email', formData.email);
-    newFormData.append('subject', `Request to Join Hub: ${hub.name}`);
-    newFormData.append('message', `Hub: ${hub.name} (${hub.type})
-Location: ${hub.location}
-Phone: ${formData.phone}
-Why Join: ${formData.message}`);
-    newFormData.append('access_key', web3formsId || '');
-
-    if (web3formsId) {
-      try {
-        const response = await fetch("https://api.web3forms.com/submit", {
-          method: 'POST',
-          body: newFormData,
-        });
-        const data = await response.json();
-        if (data.success) {
-          setStep('success');
-        } else {
-          setStep('error');
-        }
-      } catch {
-        setStep('error');
-      }
-    } else {
-      // Mock API delay if VITE_WEB3FORMS_CONTACT_ID is not configured
-      setTimeout(() => {
-        setStep('success');
-      }, 1500);
-    }
+    const sent = await sendForm(
+      `Request to Join Hub: ${hub.name}`,
+      {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        hub: `${hub.name} (${hub.type})`,
+        location: hub.location,
+        why_join: formData.message,
+      },
+      formData.email,
+    );
+    setStep(sent ? 'success' : 'error');
   };
 
   return (
@@ -230,7 +212,7 @@ Why Join: ${formData.message}`);
             <div className={styles.errorIcon}>✕</div>
             <h3 className={styles.hubTitle}>Submission Failed</h3>
             <p className={styles.errorText}>
-              Something went wrong while submitting your application. Please check your internet connection and try again.
+              Your request didn&apos;t send. Please try again, or email us at <a href={`mailto:${FORMS_INBOX}`}>{FORMS_INBOX}</a>.
             </p>
             <div className={styles.footerCtas}>
               <button className={styles.btnSecondary} onClick={() => setStep('form')}>

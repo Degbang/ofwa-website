@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { sendForm, FORMS_INBOX } from '../../lib/sendForm';
 import { Heart } from 'lucide-react';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import styles from './Donate.module.css';
@@ -56,6 +57,7 @@ const Donate: React.FC = () => {
     email: '',
   });
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [pledgedEmail, setPledgedEmail] = useState('');
 
   const handlePresetSelect = (value: number) => {
     setSelectedPreset(value);
@@ -75,38 +77,22 @@ const Donate: React.FC = () => {
     event.preventDefault();
     setStatus('submitting');
 
-    const formspreeId = import.meta.env.VITE_FORMSPREE_DONATE_ID;
+    // No payment is taken on the site: this sends the pledge to the team,
+    // who reply with how to give.
     const finalAmount = selectedPreset ? `$${selectedPreset}` : `$${customAmount}`;
-
-    if (formspreeId) {
-      try {
-        const response = await fetch(`https://formspree.io/f/${formspreeId}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            amount: finalAmount,
-            ...formData,
-          }),
-        });
-        if (response.ok) {
-          setStatus('success');
-          setFormData({ name: '', email: '' });
-          setCustomAmount('');
-          setSelectedPreset(25);
-        } else {
-          setStatus('error');
-        }
-      } catch {
-        setStatus('error');
-      }
+    const sent = await sendForm(
+      `Donation pledge: ${finalAmount} from ${formData.name}`,
+      { name: formData.name, email: formData.email, amount: finalAmount },
+      formData.email,
+    );
+    if (sent) {
+      setPledgedEmail(formData.email);
+      setStatus('success');
+      setFormData({ name: '', email: '' });
+      setCustomAmount('');
+      setSelectedPreset(25);
     } else {
-      setTimeout(() => {
-        setStatus('success');
-        setFormData({ name: '', email: '' });
-        setCustomAmount('');
-        setSelectedPreset(25);
-        setTimeout(() => setStatus('idle'), 4000);
-      }, 1500);
+      setStatus('error');
     }
   };
 
@@ -161,13 +147,13 @@ const Donate: React.FC = () => {
                 {status === 'success' && (
                   <div className={styles.successBanner}>
                     <h3>Thank you for your support.</h3>
-                    <p>Your mock donation was processed successfully. A live payment workflow can be connected here.</p>
+                    <p>We&apos;ve received your pledge and will email you at {pledgedEmail} with how to complete your gift.</p>
                   </div>
                 )}
 
                 {status === 'error' && (
                   <div className={styles.errorBanner}>
-                    <p>Something went wrong. Please check your credentials and try again.</p>
+                    <p>Your pledge didn&apos;t send. Please try again or email us at <a href={`mailto:${FORMS_INBOX}`}>{FORMS_INBOX}</a>.</p>
                   </div>
                 )}
 
@@ -234,7 +220,7 @@ const Donate: React.FC = () => {
                   ) : (
                     <>
                       <Heart size={16} fill="currentColor" />
-                      <span>Complete Donation</span>
+                      <span>Pledge My Support</span>
                     </>
                   )}
                 </button>
