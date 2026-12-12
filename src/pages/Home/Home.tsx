@@ -258,8 +258,8 @@ const events = [
 const newsCards = diffNewsStories.slice(0, 3);
 
 /* ── Testimonials ────────────────────────────────── */
-// Quotes are verbatim from the linked public sources; [brackets] mark the
-// one word swapped in for context. Add new ones here, with their source.
+// Quotes are verbatim from the linked public sources; "…" marks a cut.
+// Add new ones here, with their source.
 interface Testimonial {
   quote: string;
   name: string;
@@ -280,7 +280,7 @@ const TESTIMONIALS: Testimonial[] = [
     source: 'https://meta.wikimedia.org/wiki/Education/News/July_2023/OFWA_and_Goethe_Institute_Host_Wiki_Skills_For_Librarians_Workshop-Ghana/en',
   },
   {
-    quote: "[OFWA's volunteers] have been amazing at taking time to give me the necessary training and support I need as a news editor.",
+    quote: 'I got introduced to editing Wikipedia not so long ago and I have been learning how to do that from local volunteers from OFWA… They have been amazing at taking time to give me the necessary training and support I need as a news editor.',
     name: 'Pamela Ofori-Boateng',
     role: 'News editor · Ghana',
     source: 'https://ofwafrica.org/blog/training-for-young-and-experienced-volunteers-in-ghana',

@@ -2171,7 +2171,7 @@
 }
 
 .testimonialInner {
-  max-width: 820px;
+  max-width: 900px;
   margin: 0 auto;
 }
 
@@ -2514,8 +2514,9 @@
   }
 }
 
-/* Squeeze margins/testimonial font sizing on smaller desktop heights */
-@media (min-width: 992px) and (max-height: 850px) {
+/* Squeeze margins/testimonial font sizing on smaller desktop heights
+   (880 covers the common 1536x864 laptop) */
+@media (min-width: 992px) and (max-height: 880px) {
   .testimonialEventsContainer .testimonialSection {
     margin-bottom: 12px;
   }
