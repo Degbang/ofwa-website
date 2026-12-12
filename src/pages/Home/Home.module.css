@@ -2059,21 +2059,6 @@
   color: var(--gray-500);
 }
 
-.eventCardHCta {
-  display: block;
-  text-align: center;
-  padding: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  color: var(--orange) !important;
-  font-weight: 700;
-  font-size: 0.88rem;
-  transition: background 0.2s;
-}
-
-.eventCardHCta:hover {
-  background: rgba(255, 159, 67, 0.06);
-}
-
 /* ===================== NEWS ===================== */
 .newsSection {
   padding: 80px 0;
@@ -2186,7 +2171,7 @@
 }
 
 .testimonialInner {
-  max-width: 700px;
+  max-width: 820px;
   margin: 0 auto;
 }
 
@@ -2202,13 +2187,38 @@
   margin-bottom: 16px;
 }
 
+/* every slide sits in the same grid cell, so the stage is as tall as the
+   longest quote and nothing below jumps when the quote changes */
+.testimonialSlides {
+  display: grid;
+}
+
+.testimonialSlide {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.5s;
+}
+
+.testimonialSlideActive {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.6s ease 0.15s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s, visibility 0s;
+}
+
 .testimonialText {
-  font-size: 1.4rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
   font-weight: 500;
   color: var(--gray-200);
-  line-height: 1.65;
-  font-style: italic;
-  margin-bottom: 28px;
+  line-height: 1.45;
+  margin-bottom: 24px;
+  text-wrap: balance;
 }
 
 .testimonialAuthor {
@@ -2222,6 +2232,168 @@
   color: var(--gray-500);
   font-size: 0.88rem;
   margin-top: 4px;
+}
+
+.testimonialPlace a {
+  color: var(--orange);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 159, 67, 0.4);
+  text-underline-offset: 3px;
+}
+
+.testimonialPlace a:hover {
+  text-decoration-color: var(--orange);
+}
+
+.testimonialNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.testimonialArrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gray-400);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.testimonialArrow:hover {
+  color: var(--white);
+  border-color: rgba(255, 159, 67, 0.6);
+  background: rgba(255, 159, 67, 0.08);
+}
+
+.testimonialArrow:focus-visible,
+.testimonialDot:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.testimonialDots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 24px tap target around a small visible mark */
+.testimonialDot {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.testimonialDot::before {
+  content: '';
+  width: 100%;
+  max-width: 8px;
+  height: 8px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: max-width 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+}
+
+.testimonialDot:hover::before {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.testimonialDotActive {
+  width: 44px;
+}
+
+.testimonialDotActive::before {
+  max-width: 44px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* the fill that runs while a quote is on screen; its end turns the page */
+.testimonialDotFill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 8px;
+  width: 100%;
+  margin-top: -4px;
+  border-radius: 100px;
+  background: var(--orange-gradient);
+  transform-origin: left center;
+  animation: testimonialFill 8s linear forwards;
+}
+
+.testimonialInner:hover .testimonialDotFill,
+.testimonialInner:focus-within .testimonialDotFill,
+.testimonialPaused .testimonialDotFill {
+  animation-play-state: paused;
+}
+
+@keyframes testimonialFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonialSlide,
+  .testimonialSlideActive {
+    transition: none;
+    transform: none;
+  }
+
+  .testimonialDotFill {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* "coming soon" note beside the Past Events heading */
+.eventsTitleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.eventsTitleRow :global(.section-h) {
+  margin-bottom: 0;
+}
+
+.eventsComing {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 12px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 159, 67, 0.35);
+  background: rgba(255, 159, 67, 0.08);
+  color: var(--orange);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.eventsComingDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 0 rgba(255, 159, 67, 0.6);
+  animation: eventsComingPulse 2s ease-out infinite;
+}
+
+@keyframes eventsComingPulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 159, 67, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 8px rgba(255, 159, 67, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eventsComingDot { animation: none; }
 }
 
 /* ===================== PARTNERS ===================== */
@@ -2310,8 +2482,13 @@
 
   .testimonialEventsContainer .testimonialSection {
     padding: 0;
-    margin-bottom: 24px;
+    margin-bottom: 40px;
     background: transparent;
+  }
+
+  .testimonialEventsContainer .testimonialMark {
+    font-size: 4.5rem;
+    margin-bottom: 12px;
   }
 
   .testimonialEventsContainer .eventsSection {
@@ -2344,16 +2521,29 @@
   }
 
   .testimonialEventsContainer .testimonialMark {
-    font-size: 4rem;
+    font-size: 3.2rem;
     line-height: 0.5;
+    margin-bottom: 10px;
   }
 
   .testimonialEventsContainer .testimonialText {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     margin-bottom: 12px;
+  }
+
+  .testimonialEventsContainer .testimonialNav {
+    margin-top: 10px;
   }
 
   .testimonialEventsContainer .sectionHeader {
     margin-bottom: 16px;
+  }
+
+  .testimonialEventsContainer .eventCardHImg img {
+    height: 120px;
+  }
+
+  .testimonialEventsContainer .eventCardHBody {
+    padding: 14px 18px 16px;
   }
 }

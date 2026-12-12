@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useRef } from 'react';
+import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Play, ChevronLeft, ChevronRight, ArrowRight, MapPin } from 'lucide-react';
 import { VideoModal } from '../../components/VideoModal/VideoModal';
@@ -256,6 +256,123 @@ const events = [
 ];
 
 const newsCards = diffNewsStories.slice(0, 3);
+
+/* ── Testimonials ────────────────────────────────── */
+// Quotes are verbatim from the linked public sources; [brackets] mark the
+// one word swapped in for context. Add new ones here, with their source.
+interface Testimonial {
+  quote: string;
+  name: string;
+  role: string;
+  source?: string;
+}
+
+const TESTIMONIALS: Testimonial[] = [
+  {
+    quote: 'Open Foundation West Africa is at the center of the world here in Washington — getting all knowledge across the world open and free to everyone.',
+    name: 'Carlson Middleton',
+    role: 'Washington, DC',
+  },
+  {
+    quote: 'I knew everyone could edit Wikimedia but through this workshop, I have lived it.',
+    name: 'Koo Manu',
+    role: 'Librarian, WikiSkills for Librarians · Ghana',
+    source: 'https://meta.wikimedia.org/wiki/Education/News/July_2023/OFWA_and_Goethe_Institute_Host_Wiki_Skills_For_Librarians_Workshop-Ghana/en',
+  },
+  {
+    quote: "[OFWA's volunteers] have been amazing at taking time to give me the necessary training and support I need as a news editor.",
+    name: 'Pamela Ofori-Boateng',
+    role: 'News editor · Ghana',
+    source: 'https://ofwafrica.org/blog/training-for-young-and-experienced-volunteers-in-ghana',
+  },
+  {
+    quote: 'Being part of this project means preserving history.',
+    name: 'Aderiqueza',
+    role: 'Africa Wiki Challenge 2025 organiser · Nigeria',
+    source: 'https://meta.wikimedia.org/wiki/Education/News/October_2025/A_Proud_Chapter_in_My_Wikimedia_Journey_%F0%9F%87%B3%F0%9F%87%AC:_From_Editor_to_Organizer',
+  },
+];
+
+// One voice at a time. The active dot fills while the quote is on screen and
+// its animation's end turns the page, so hovering (which pauses the fill)
+// also holds the quote. With reduced motion there is no fill and no autoplay.
+const TestimonialCarousel: React.FC = () => {
+  const [active, setActive] = useState(0);
+  const [inView, setInView] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const count = TESTIMONIALS.length;
+  const go = (i: number) => setActive((i + count) % count);
+
+  // Only run the clock while the quotes are on screen, so a visitor arriving
+  // at this frame starts with the first voice rather than wherever it got to.
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={rootRef}
+      className={`${styles.testimonialInner} ${inView ? '' : styles.testimonialPaused}`}
+      role="region" aria-roledescription="carousel" aria-label="What people say about OFWA">
+      <span className={`${styles.testimonialMark} reveal`} aria-hidden="true">"</span>
+      <div className={`${styles.testimonialSlides} reveal d1`}>
+        {TESTIMONIALS.map((t, i) => (
+          <figure
+            key={t.name}
+            className={`${styles.testimonialSlide} ${i === active ? styles.testimonialSlideActive : ''}`}
+            aria-hidden={i !== active}
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${count}`}
+          >
+            <blockquote className={styles.testimonialText}>{t.quote}</blockquote>
+            <figcaption>
+              <p className={styles.testimonialAuthor}>{t.name}</p>
+              <p className={styles.testimonialPlace}>
+                {t.role}
+                {t.source && (
+                  <>
+                    {' · '}
+                    <a href={t.source} target="_blank" rel="noopener noreferrer" tabIndex={i === active ? 0 : -1}>
+                      Source
+                    </a>
+                  </>
+                )}
+              </p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className={`${styles.testimonialNav} reveal d2`}>
+        <button type="button" className={styles.testimonialArrow} onClick={() => go(active - 1)} aria-label="Previous quote">
+          <ChevronLeft size={18} />
+        </button>
+        <div className={styles.testimonialDots}>
+          {TESTIMONIALS.map((t, i) => (
+            <button
+              key={t.name}
+              type="button"
+              className={`${styles.testimonialDot} ${i === active ? styles.testimonialDotActive : ''}`}
+              onClick={() => go(i)}
+              aria-label={`Quote ${i + 1}: ${t.name}`}
+              aria-current={i === active}
+            >
+              {i === active && (
+                <span className={styles.testimonialDotFill} onAnimationEnd={() => go(active + 1)} />
+              )}
+            </button>
+          ))}
+        </div>
+        <button type="button" className={styles.testimonialArrow} onClick={() => go(active + 1)} aria-label="Next quote">
+          <ChevronRight size={18} />
+        </button>
+      </div>
+    </div>
+  );
+};
 
 /* ── Hero headline ───────────────────────────────── */
 // One line on a highlighter band: the band wipes in, the words rise into it
@@ -646,12 +763,7 @@ const Home: React.FC = () => {
         {/* ░░ TESTIMONIAL ░░ */}
         <section className={styles.testimonialSection}>
           <div className="container">
-            <div className={styles.testimonialInner}>
-              <span className={`${styles.testimonialMark} reveal`}>"</span>
-              <p className={`${styles.testimonialText} reveal d1`}>Open Foundation West Africa is at the center of the world here in Washington — getting all knowledge across the world open and free to everyone.</p>
-              <p className={`${styles.testimonialAuthor} reveal d2`}>Carlson Middleton</p>
-              <p className={`${styles.testimonialPlace} reveal d2`}>Washington, DC</p>
-            </div>
+            <TestimonialCarousel />
           </div>
         </section>
 
@@ -661,7 +773,13 @@ const Home: React.FC = () => {
             <div className={styles.sectionHeader}>
               <div>
                 <p className="section-tag reveal">Events</p>
-                <h2 className="section-h reveal d1" style={{ color: 'var(--white)' }}>Upcoming Events</h2>
+                <div className={styles.eventsTitleRow}>
+                  <h2 className="section-h reveal d1" style={{ color: 'var(--white)' }}>Past Events</h2>
+                  <p className={`${styles.eventsComing} reveal d2`}>
+                    <span className={styles.eventsComingDot} aria-hidden="true" />
+                    Our 2027 events are coming soon
+                  </p>
+                </div>
               </div>
               <Link className="btn-ghost reveal d2" to="/events">All Events <ArrowRight size={14} /></Link>
             </div>
@@ -679,7 +797,6 @@ const Home: React.FC = () => {
                         <h3 className={styles.eventCardHTitle}>{ev.title}</h3>
                         <p className={styles.eventCardHMeta}>{ev.meta}</p>
                       </div>
-                      <Link className={styles.eventCardHCta} to="/events">Register Now</Link>
                     </div>
                   ))}
                 </div>
