@@ -1,47 +1,83 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Users, Scale, Lightbulb, ShieldCheck, UtensilsCrossed } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import styles from './About.module.css';
 import clsx from 'clsx';
 
+// One name and one sentence per value — nothing else competes with them.
 const values = [
   {
-    icon: <Users size={26} />,
     title: 'Collaboration',
     body: 'We believe in the power of the collective, co-creating solutions through meaningful partnerships rather than working in silos.',
-    number: '01',
-    tag: 'Togetherness',
   },
   {
-    icon: <UtensilsCrossed size={26} />,
     title: 'Afro-heritage',
     body: 'We root our work in the pride of our identity, ensuring African narratives are owned, shaped, and told by Africans.',
-    number: '02',
-    tag: 'Diaspora',
   },
   {
-    icon: <Scale size={26} />,
     title: 'Equity & Inclusion',
     body: 'We dismantle barriers to participation, creating a welcoming space where diverse voices are amplified, respected, and heard.',
-    number: '03',
-    tag: 'Inclusivity',
   },
   {
-    icon: <Lightbulb size={26} />,
     title: 'Innovation',
     body: 'We create platforms and embrace forward-thinking solutions, leveraging new technologies to find effective ways to capture and share knowledge.',
-    number: '04',
-    tag: 'Pioneering',
   },
   {
-    icon: <ShieldCheck size={26} />,
     title: 'Transparency',
     body: 'We work in the open with integrity, building trust by making our decisions, processes, and finances visible to our community and partners.',
-    number: '05',
-    tag: 'Integrity',
   },
 ];
+
+// Each value hangs under its own lamp. The lamps switch on one after another
+// as the frame comes into view; once they are all on, pointing at a value
+// turns its light up and lowers the others.
+const ValueLamps: React.FC = () => {
+  const [lit, setLit] = useState<boolean[]>(() => values.map(() => false));
+  const [settled, setSettled] = useState(false);
+  const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const i = Number((entry.target as HTMLElement).dataset.i);
+          setLit((prev) => (prev[i] ? prev : prev.map((on, j) => on || j === i)));
+          io.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.5 }
+    );
+    itemRefs.current.forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  const allLit = lit.every(Boolean);
+  useEffect(() => {
+    if (!allLit || settled) return;
+    const t = window.setTimeout(() => setSettled(true), 2200);
+    return () => window.clearTimeout(t);
+  }, [allLit, settled]);
+
+  return (
+    <ol className={clsx(styles.valueList, settled && styles.valueListSettled)}>
+      {values.map((v, i) => (
+        <li
+          key={v.title}
+          ref={(el) => { itemRefs.current[i] = el; }}
+          data-i={i}
+          className={clsx(styles.value, lit[i] && styles.valueLit)}
+          style={{ '--i': i } as React.CSSProperties}
+        >
+          <span className={styles.valueLamp} aria-hidden="true" />
+          <h3 className={styles.valueTitle}>{v.title}</h3>
+          <p className={styles.valueBody}>{v.body}</p>
+        </li>
+      ))}
+    </ol>
+  );
+};
 
 interface DriveFile {
   id: string;
@@ -138,36 +174,19 @@ const About: React.FC = () => {
       </div>
 
       <section className={`${styles.valuesSection} snap-frame`}>
-        <div className={styles.ambientGlow} />
-        <div className="container">
+        <div className={`container ${styles.valuesContainer}`}>
           <div className={styles.valuesSectionHead}>
-            <span className="section-tag reveal">What Guides Us</span>
-            <h2 className={`${styles.sectionHLight} reveal d1`}>
-              Our Core <span>Values</span>
-            </h2>
+            <div>
+              <span className="section-tag reveal">What Guides Us</span>
+              <h2 className={`${styles.valuesTitle} reveal d1`}>
+                Our Core <span>Values</span>
+              </h2>
+            </div>
             <p className={`${styles.valuesSub} reveal d2`}>
               The foundational principles steering our mission to democratize open knowledge across Africa.
             </p>
           </div>
-          <div className={styles.valuesGrid}>
-            {values.map((v, i) => (
-              <div key={i} className={`${styles.valueCard} reveal ${i > 0 ? `d${i}` : ''}`}>
-                <div className={styles.valueCardGlow} />
-                <div className={styles.valueCardHeader}>
-                  <div className={styles.valueCardIconWrap}>
-                    {v.icon}
-                  </div>
-                  <span className={styles.valueNumber}>{v.number}</span>
-                </div>
-                <div className={styles.valueCardContent}>
-                  <span className={styles.valueTag}>{v.tag}</span>
-                  <h3 className={styles.valueCardTitle}>{v.title}</h3>
-                  <p className={styles.valueCardBody}>{v.body}</p>
-                </div>
-                <div className={styles.valueCardLine} />
-              </div>
-            ))}
-          </div>
+          <ValueLamps />
         </div>
       </section>
 
