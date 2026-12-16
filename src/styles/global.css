@@ -13,31 +13,11 @@ html {
   scroll-behavior: smooth;
 }
 
-.snap-frame {
+/* A frame is one section of a page. Each fills the screen below the nav (its
+   min-height, set in the page's own CSS) and grows when its content needs more,
+   so nothing is cut off. Scrolling is the browser's own: no snapping or paging. */
+.frame {
   scroll-margin-top: var(--nav-h);
-}
-
-/* Native scroll-snap drives touch devices (swipe paging works well natively there).
-   Fine-pointer devices (mouse/trackpad) are driven entirely by the JS wheel
-   handler in useFrameScroll instead — running both at once makes the browser's
-   own snap correction fight the JS-animated scroll mid-flight and bounce. */
-@media (prefers-reduced-motion: no-preference) and (pointer: coarse) {
-  html,
-  body {
-    scroll-snap-type: y mandatory;
-    scroll-padding-top: var(--nav-h);
-  }
-
-  .snap-frame {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-  }
-}
-
-/* Blog pages are read top to bottom; the footer must not pull readers past the text. */
-html.blog-page,
-html.blog-page body {
-  scroll-snap-type: none;
 }
 
 body {

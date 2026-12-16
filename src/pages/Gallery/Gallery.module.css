@@ -112,7 +112,7 @@
 @media (min-width: 992px) and (min-height: 600px) {
   .page {
     height: calc(100vh - var(--nav-h));
-    height: calc(100dvh - var(--nav-h));
+    height: calc(100svh - var(--nav-h));
   }
 
   .inner {

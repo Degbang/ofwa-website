@@ -172,7 +172,7 @@ const Events: React.FC = () => {
   return (
     <>
       {/* FRAME 1: HERO + CALENDAR MONTH GRID */}
-      <div className={`${styles.eventsViewportContainer} snap-frame`}>
+      <div className={`${styles.eventsViewportContainer} frame`}>
         <section className={styles.pageHero}>
           <div className="container">
             <p className={`${styles.pageHeroKicker} reveal`}>Schedule of Programs</p>
@@ -272,7 +272,7 @@ const Events: React.FC = () => {
 
       {/* FRAME 2: EVENTS LIST FOR SELECTED MONTH */}
       {!loading && !error && (
-        <section id="events-list-frame" className={`${styles.eventsListSection} snap-frame`}>
+        <section id="events-list-frame" className={`${styles.eventsListSection} frame`}>
           <div className="container">
             {/* DYNAMIC EVENTS LIST HEADER */}
             <div className={styles.eventsListHeader}>

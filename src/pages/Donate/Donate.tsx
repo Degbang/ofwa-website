@@ -98,7 +98,7 @@ const Donate: React.FC = () => {
 
   return (
     <div className={styles.donateViewportContainer}>
-      <section className={`${styles.donateHero} snap-frame`} id="donate-form">
+      <section className={`${styles.donateHero} frame`} id="donate-form">
         <div className={styles.confettiLayer} ref={confettiLayerRef} aria-hidden="true">
           {confettiPieces.map((p, i) => (
             <span

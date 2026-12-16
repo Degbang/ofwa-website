@@ -49,7 +49,7 @@ export const Footer: React.FC<FooterProps> = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className={`${styles.siteFooter} snap-frame`}>
+    <footer className={`${styles.siteFooter} frame`}>
       <div className={`container ${styles.footerGrid}`}>
         <div className={styles.brandCol}>
           <Link to="/" className={styles.brandHeader}>

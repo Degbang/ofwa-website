@@ -18,7 +18,7 @@ const Gallery: React.FC = () => {
   }));
 
   return (
-    <div className={`${styles.page} snap-frame`}>
+    <div className={`${styles.page} frame`}>
       <Lightbox
         images={images}
         currentIndex={openIdx}

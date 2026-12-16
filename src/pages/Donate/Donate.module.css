@@ -8,13 +8,13 @@
 .donateHero {
   position: relative;
   overflow: hidden;
-  padding: 110px 0 28px;
+  padding: 40px 0;
 }
 
 @media (min-width: 992px) and (min-height: 720px) {
   .donateHero {
-    height: calc(100vh - var(--nav-h));
-    height: calc(100dvh - var(--nav-h));
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
     display: flex;
     align-items: center;
   }
@@ -22,8 +22,8 @@
 
 @media (max-width: 991px), (max-height: 719px) {
   .donateHero {
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
     display: flex;
     align-items: center;
   }
@@ -65,7 +65,7 @@
 .donateIntro {
   position: relative;
   z-index: 1;
-  max-width: 760px;
+  max-width: 940px;
   margin: 0 auto 16px;
   text-align: center;
 }
@@ -377,5 +377,25 @@
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* Short laptop windows: the whole form fits one screen. */
+@media (min-width: 992px) and (max-height: 850px) {
+  .donateHero {
+    padding: 20px 0;
+  }
+
+  .donateHeroKicker {
+    margin-bottom: 10px;
+  }
+
+  .donateHeroH {
+    font-size: clamp(2.2rem, 3.4vw, 3rem);
+    margin-bottom: 8px;
+  }
+
+  .donateHeroSub {
+    line-height: 1.5;
   }
 }

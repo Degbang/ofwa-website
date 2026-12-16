@@ -6,13 +6,11 @@
   flex-direction: column;
 }
 
-/* Desktop layout: force to fit exactly one viewport height */
-/* Desktop layout: force to fit exactly one viewport height minus navbar height */
+/* Desktop layout: fill the screen below the nav */
 @media (min-width: 992px) and (min-height: 720px) {
   .heroContainer {
-    height: calc(100vh - var(--nav-h));
-    height: calc(100dvh - var(--nav-h));
-    overflow: hidden;
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
   }
 }
 
@@ -21,7 +19,7 @@
 @media (min-width: 992px) and (max-height: 719px) {
   .heroContainer {
     min-height: calc(100vh - var(--nav-h));
-    min-height: calc(100dvh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
   }
 }
 
@@ -472,9 +470,8 @@
 
 @media (min-width: 992px) and (min-height: 720px) {
   .missionGalleryContainer {
-    height: calc(100vh - var(--nav-h));
-    height: calc(100dvh - var(--nav-h));
-    overflow: hidden;
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
     justify-content: center;
   }
 
@@ -491,8 +488,8 @@
 
 @media (max-width: 991px), (max-height: 719px) {
   .missionGalleryContainer {
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
   }
 
   .missionSection {
@@ -502,22 +499,6 @@
   .galleryCarouselSection {
     padding: 40px 0 64px;
     background: transparent;
-  }
-}
-
-/* Squeeze margins/carousel height on small laptop screen heights to prevent overflow clipping */
-@media (min-width: 992px) and (max-height: 850px) {
-  .missionSection {
-    margin-bottom: 24px;
-  }
-
-  .galleryCarouselHead {
-    margin-bottom: 12px;
-  }
-
-  .galleryFeatured,
-  .galleryThumbs {
-    height: 270px;
   }
 }
 
@@ -789,16 +770,15 @@
   background: var(--dark2);
 }
 
-/* Desktop layout: force to fit exactly one visible viewport height below navbar */
+/* Desktop layout: fill the screen below the nav */
 @media (min-width: 992px) and (min-height: 720px) {
   .statsVideoContainer {
-    height: calc(100vh - var(--nav-h));
-    height: calc(100dvh - var(--nav-h));
-    overflow: hidden;
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
   }
 
   .statsVideoContainer .videoSection {
-    flex: 1;
+    flex: 1 0 auto;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -807,40 +787,16 @@
   }
 }
 
-/* Compact spacing for smaller laptop screen heights to prevent overflow clipping */
-@media (min-width: 992px) and (max-height: 850px) {
-  .statsBand {
-    padding: 16px 0;
-  }
-
-  .statsTag {
-    margin-top: 20px;
-    margin-bottom: 0;
-  }
-
-  .videoSectionHead {
-    margin-bottom: 20px;
-  }
-
-  .videoSectionHead h2 {
-    margin-bottom: 8px;
-  }
-
-  .viewMoreWrap {
-    margin-top: 20px;
-  }
-}
-
 @media (max-width: 991px), (max-height: 719px) {
   .statsVideoContainer {
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
   }
 }
 
 .videoSectionHead {
   text-align: center;
-  max-width: 600px;
+  max-width: 720px;
   margin: 0 auto 48px;
 }
 
@@ -1024,7 +980,7 @@
 @media (min-width: 992px) and (min-height: 720px) {
   .cmsSection {
     min-height: calc(100vh - var(--nav-h));
-    min-height: calc(100dvh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1935,6 +1891,7 @@
 
 .eventsScrollWrap {
   overflow-x: auto;
+  overflow-y: hidden; /* sideways only, so it never catches a page scroll */
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   /* Firefox */
@@ -2074,8 +2031,8 @@
 
 @media (max-width: 991px), (max-height: 719px) {
   .newsSection {
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -2085,7 +2042,7 @@
 @media (min-width: 992px) and (min-height: 720px) {
   .newsSection {
     min-height: calc(100vh - var(--nav-h));
-    min-height: calc(100dvh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -2482,9 +2439,8 @@
 
 @media (min-width: 992px) and (min-height: 720px) {
   .testimonialEventsContainer {
-    height: calc(100vh - var(--nav-h));
-    height: calc(100dvh - var(--nav-h));
-    overflow: hidden;
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
   }
 
   .testimonialEventsContainer .testimonialSection {
@@ -2506,8 +2462,8 @@
 
 @media (max-width: 991px), (max-height: 719px) {
   .testimonialEventsContainer {
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
   }
 
   .testimonialEventsContainer .testimonialSection {
@@ -2553,5 +2509,82 @@
 
   .testimonialEventsContainer .eventCardHBody {
     padding: 14px 18px 16px;
+  }
+}
+
+/* ===================== SHORT LAPTOP WINDOWS ===================== */
+/* Tighter spacing so each section fits one screen where it can. Keep this block
+   last: it only works if nothing after it sets the same properties. */
+@media (min-width: 992px) and (max-height: 850px) {
+  .missionSection {
+    padding: 8px 0 0;
+    margin-bottom: 0;
+  }
+
+  .missionTitle {
+    max-width: 24ch;
+    font-size: clamp(1.9rem, 2.8vw, 2.6rem);
+    margin-bottom: 12px;
+  }
+
+  .missionDivider {
+    min-height: 150px;
+  }
+
+  .missionButtons {
+    margin-top: 16px;
+  }
+
+  .galleryCarouselSection {
+    padding: 20px 0;
+  }
+
+  .galleryFeatured {
+    height: clamp(210px, 36vh, 340px);
+  }
+
+  .statsTag {
+    margin-top: 16px;
+    margin-bottom: 0;
+  }
+
+  .statsBand {
+    padding: 12px 0;
+  }
+
+  .statsVideoContainer .videoSection {
+    padding: 20px 0;
+  }
+
+  .videoSectionHead {
+    margin-bottom: 20px;
+  }
+
+  .videoSectionHead h2 {
+    margin-bottom: 8px;
+  }
+
+  .viewMoreWrap {
+    margin-top: 20px;
+  }
+
+  .cmsSection {
+    padding: 24px 0 16px;
+  }
+
+  .cmsHeader {
+    margin-bottom: 8px;
+  }
+
+  .mapCardOuter {
+    padding: 8px 16px;
+  }
+
+  .mapImageContainer {
+    max-width: 300px;
+  }
+
+  .newsSection {
+    padding: 44px 0;
   }
 }

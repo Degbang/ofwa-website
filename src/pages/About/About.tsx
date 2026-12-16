@@ -145,7 +145,7 @@ const About: React.FC = () => {
 
   return (
     <>
-      <div className={`${styles.heroMissionContainer} snap-frame`}>
+      <div className={`${styles.heroMissionContainer} frame`}>
         <section className={styles.pageHero}>
           <div className="container">
             <p className={`${styles.pageHeroKicker} reveal`}>Our Story</p>
@@ -173,7 +173,7 @@ const About: React.FC = () => {
         </section>
       </div>
 
-      <section className={`${styles.valuesSection} snap-frame`}>
+      <section className={`${styles.valuesSection} frame`}>
         <div className={`container ${styles.valuesContainer}`}>
           <div className={styles.valuesSectionHead}>
             <div>
@@ -190,7 +190,7 @@ const About: React.FC = () => {
         </div>
       </section>
 
-      <section className={`${styles.teamSection} snap-frame`}>
+      <section className={`${styles.teamSection} frame`}>
         <div className="container">
           <div className={styles.teamSectionHead}>
             <span className="section-tag reveal">Our People</span>

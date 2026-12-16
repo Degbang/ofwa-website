@@ -58,17 +58,9 @@ const upsizeDiffImage = (url: string, size = '800,800'): string => {
 };
 
 const News: React.FC = () => {
-  useScrollReveal();
-
-  useEffect(() => {
-    document.documentElement.classList.add('news-page');
-
-    return () => {
-      document.documentElement.classList.remove('news-page');
-    };
-  }, []);
-
   const [activeFilter, setActiveFilter] = useState<NewsCategory>('All');
+  // Run again on each filter change, or the cards it brings back stay invisible.
+  useScrollReveal(activeFilter);
   const storyTrackRef = useRef<HTMLDivElement>(null);
   const featuredStory = diffNewsStories[0];
 
@@ -110,7 +102,7 @@ const News: React.FC = () => {
   return (
     <main className={styles.newsViewportContainer}>
       {featuredStory && (
-        <section className={[styles.featuredHero, 'snap-frame'].join(' ')}>
+        <section className={[styles.featuredHero, 'frame'].join(' ')}>
           {/* A fixed OFWA photo rather than the latest story's artwork: Diff
               images are often campaign posters with their own large type,
               which fought the page heading. The story's image sits in the
@@ -172,7 +164,7 @@ const News: React.FC = () => {
         </section>
       )}
 
-      <section className={[styles.allPostsSection, 'snap-frame'].join(' ')}>
+      <section className={[styles.allPostsSection, 'frame'].join(' ')}>
         <div className="container">
           <div className={styles.postsHeader}>
             <div className={styles.postsHeading}>

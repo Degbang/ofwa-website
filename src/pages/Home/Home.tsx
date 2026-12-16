@@ -9,11 +9,6 @@ import { useCountUp } from '../../hooks/useCountUp';
 import { diffNewsStories } from '../../data/diffNews';
 import styles from './Home.module.css';
 import { HeroVideo } from './HeroVideo';
-import whoAccraHub from '../../assets/Who we are/Accra Wiki Hub.jpg';
-import whoAfricaWikiChallenge from '../../assets/Who we are/Africa Wiki Challenge 2025 Launch.jpg';
-import whoDigitalSkills from '../../assets/Who we are/Digital Skills Workshop for Women.jpg';
-import whoKiwixSchools from '../../assets/Who we are/Kiwix 4 Schools Initiative.jpg';
-import whoKumasiHub from '../../assets/Who we are/Kumasi Wiki Hub.jpg';
 
 /* ── Ghana Regions & Hubs Data ───────────────────── */
 interface HubItem {
@@ -233,11 +228,11 @@ const marqueeItems = [
 ];
 
 const galleryThumbs = [
-  { img: whoAccraHub, cat: 'Hubs', title: 'Accra Wiki Hub', label: 'Accra Hub' },
-  { img: whoAfricaWikiChallenge, cat: 'Campaigns', title: 'Africa Wiki Challenge 2025 Launch', label: 'Campaigns' },
-  { img: whoDigitalSkills, cat: 'Training', title: 'Digital Skills Workshop for Women', label: 'Skills Training' },
-  { img: whoKiwixSchools, cat: 'Community', title: 'Kiwix 4 Schools Initiative', label: 'Kiwix 4 Schools' },
-  { img: whoKumasiHub, cat: 'Hubs', title: 'Kumasi Wiki Hub', label: 'Kumasi Hub' },
+  { img: '/assets/gallery/accra-wiki-hub-2025.webp', cat: 'Hubs', title: 'Accra Wiki Hub', label: 'Accra Hub' },
+  { img: '/assets/gallery/africa-wiki-challenge-2025-launch.webp', cat: 'Campaigns', title: 'Africa Wiki Challenge 2025 Launch', label: 'Campaigns' },
+  { img: '/assets/gallery/digital-skills-women.webp', cat: 'Training', title: 'Digital Skills Workshop for Women', label: 'Skills Training' },
+  { img: '/assets/gallery/kiwix4schools-2025-class.webp', cat: 'Community', title: 'Kiwix 4 Schools Initiative', label: 'Kiwix 4 Schools' },
+  { img: '/assets/gallery/kumasi-wiki-hub.webp', cat: 'Hubs', title: 'Kumasi Wiki Hub', label: 'Kumasi Hub' },
 ];
 
 const videos = [
@@ -483,7 +478,7 @@ const Home: React.FC = () => {
       />
 
       {/* ░░ HERO ░░ */}
-      <div className={`${styles.heroContainer} snap-frame`}>
+      <div className={`${styles.heroContainer} frame`}>
 
         <section className={styles.hero} aria-label="Hero">
           <HeroVideo paused={videoId !== null} />
@@ -511,7 +506,7 @@ const Home: React.FC = () => {
 
 
       {/* ░░ MISSION & GALLERY FRAME ░░ */}
-      <div className={`${styles.missionGalleryContainer} snap-frame`}>
+      <div className={`${styles.missionGalleryContainer} frame`}>
         {/* ░░ MISSION SECTION (No Image) ░░ */}
         <section className={styles.missionSection}>
           <div className="container">
@@ -583,7 +578,7 @@ const Home: React.FC = () => {
       </div>
 
       {/* ░░ STATS & VIDEOS FRAME ░░ */}
-      <div className={`${styles.statsVideoContainer} snap-frame`}>
+      <div className={`${styles.statsVideoContainer} frame`}>
         {/* ░░ STATS ░░ */}
         <p className={`section-tag reveal ${styles.statsTag}`}>Our Impact in Numbers</p>
         <section className={styles.statsBand}>
@@ -634,7 +629,7 @@ const Home: React.FC = () => {
       </section> */}
 
       {/* ░░ GHANA HUBS & CLUBS MAP ░░ */}
-      <section className={`${styles.cmsSection} snap-frame`}>
+      <section className={`${styles.cmsSection} frame`}>
         <div className="container">
           <div className={styles.cmsHeader}>
             <span className="section-tag reveal">Hubs & Clubs Network</span>
@@ -769,7 +764,7 @@ const Home: React.FC = () => {
 
 
       {/* ░░ TESTIMONIAL & EVENTS FRAME ░░ */}
-      <div className={`${styles.testimonialEventsContainer} snap-frame`}>
+      <div className={`${styles.testimonialEventsContainer} frame`}>
         {/* ░░ TESTIMONIAL ░░ */}
         <section className={styles.testimonialSection}>
           <div className="container">
@@ -821,7 +816,7 @@ const Home: React.FC = () => {
       </div>
 
       {/* ░░ NEWS ░░ */}
-      <section className={`${styles.newsSection} snap-frame`}>
+      <section className={`${styles.newsSection} frame`}>
         <div className="container">
           <div className={styles.sectionHeader}>
             <div>
@@ -864,7 +859,7 @@ const Home: React.FC = () => {
 
 
       {/* ░░ PARTNERS ░░ */}
-      <section className={`${styles.partnersStrip} snap-frame`}>
+      <section className={`${styles.partnersStrip} frame`}>
         <div className="container">
           <p className={styles.partnersLabel}>Trusted Partners & Supporters</p>
           <img className={styles.partnersImg} src="/assets/images/partners-strip.png" alt="Our partner organisations" />

@@ -1,6 +1,6 @@
 .page {
   min-height: calc(100vh - var(--nav-h));
-  min-height: calc(100dvh - var(--nav-h));
+  min-height: calc(100svh - var(--nav-h));
   padding: 40px 0 48px;
   background: var(--dark);
 }

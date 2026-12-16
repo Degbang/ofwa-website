@@ -264,8 +264,8 @@
 
 @media (max-width: 991px), (max-height: 719px) {
   .valuesSection {
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -664,9 +664,8 @@
 
 @media (min-width: 992px) and (min-height: 720px) {
   .heroMissionContainer {
-    height: calc(100vh - var(--nav-h));
-    height: calc(100dvh - var(--nav-h));
-    overflow: hidden;
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
   }
 
   .heroMissionContainer .pageHero {
@@ -700,8 +699,8 @@
 
 @media (max-width: 991px), (max-height: 719px) {
   .heroMissionContainer {
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
   }
 }
 
@@ -722,9 +721,8 @@
 
 @media (min-width: 992px) and (min-height: 720px) {
   .valuesSection {
-    height: calc(100vh - var(--nav-h));
-    height: calc(100dvh - var(--nav-h));
-    overflow: hidden;
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
     display: flex;
     flex-direction: column;
     justify-content: center;

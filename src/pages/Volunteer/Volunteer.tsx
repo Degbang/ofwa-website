@@ -56,7 +56,7 @@ const Volunteer: React.FC = () => {
   return (
     <>
       {/* ░░ HERO: what it is + why it matters ░░ */}
-      <section className={`${styles.hero} snap-frame`}>
+      <section className={`${styles.hero} frame`}>
         <div className={styles.heroGrid}>
           <div className={styles.heroCopy}>
             <p className={`${styles.kicker} reveal`}>Volunteer</p>
@@ -84,7 +84,7 @@ const Volunteer: React.FC = () => {
       </section>
 
       {/* ░░ JOIN: pick a role, tell us about you ░░ */}
-      <section id="join" className={`${styles.join} snap-frame`}>
+      <section id="join" className={`${styles.join} frame`}>
         <div className={styles.joinShell}>
           {status === 'success' ? (
             <div className={styles.successPanel}>

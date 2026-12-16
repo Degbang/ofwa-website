@@ -229,7 +229,7 @@ const Programs: React.FC = () => {
       <VideoModal videoId={videoId} onClose={closeVideo} />
 
       {/* ░░ LEAD ░░ */}
-      <section className={`${styles.lead} snap-frame`} onPointerMove={canHover() ? moveFollower : undefined}>
+      <section className={`${styles.lead} frame`} onPointerMove={canHover() ? moveFollower : undefined}>
         <div className={styles.leadInner}>
           <h1>OFWA runs five programs.</h1>
           <ul className={styles.leadLines}>
@@ -265,7 +265,7 @@ const Programs: React.FC = () => {
         <section
           key={p.id}
           id={p.id}
-          className={`${styles.chapter} ${i % 2 ? styles.chapterFlip : ''} snap-frame`}
+          className={`${styles.chapter} ${i % 2 ? styles.chapterFlip : ''} frame`}
         >
           <div className={`${styles.media} ${p.print ? styles.mediaPrint : ''}`}>
             {p.print ? (
@@ -308,7 +308,7 @@ const Programs: React.FC = () => {
       ))}
 
       {/* ░░ CAMPAIGNS, MOVEMENT, CLOSING ░░ */}
-      <section className={`${styles.closing} snap-frame`}>
+      <section className={`${styles.closing} frame`}>
         <div className={styles.closingInner}>
           <div className={styles.lists}>
             <EntryList heading="Campaigns and contests" entries={campaigns} />

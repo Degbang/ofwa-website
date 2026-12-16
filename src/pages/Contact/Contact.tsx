@@ -88,7 +88,7 @@ const Contact: React.FC = () => {
 
   return (
     <div className={styles.contactViewportContainer}>
-      <section className={`${styles.pageHero} snap-frame`} id="contact-form">
+      <section className={`${styles.pageHero} frame`} id="contact-form">
         <img className={styles.heroBackdrop} src={contactBackground} alt="" />
         <div className={styles.heroOverlay} />
         <div className="container">

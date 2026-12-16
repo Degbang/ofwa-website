@@ -11,9 +11,8 @@
 
 @media (min-width: 992px) and (min-height: 720px) {
   .partnerHeroContainer {
-    height: calc(100vh - var(--nav-h));
-    height: calc(100dvh - var(--nav-h));
-    overflow: hidden;
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
     justify-content: center;
   }
 
@@ -30,7 +29,7 @@
   .trustedSection,
   .formSection {
     min-height: calc(100vh - var(--nav-h));
-    min-height: calc(100dvh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -40,16 +39,16 @@
 
 @media (max-width: 991px), (max-height: 719px) {
   .partnerHeroContainer {
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
   }
 
   .whyPartnerSection,
   .modelsSection,
   .trustedSection,
   .formSection {
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
     display: flex;
     flex-direction: column;
     justify-content: center;

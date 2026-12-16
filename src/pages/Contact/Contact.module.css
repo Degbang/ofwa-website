@@ -6,7 +6,7 @@
 @media (min-width: 992px) and (min-height: 720px) {
   .pageHero {
     min-height: calc(100vh - var(--nav-h));
-    min-height: calc(100dvh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
     display: flex;
     align-items: center;
   }
@@ -102,8 +102,8 @@
 
 @media (max-width: 991px), (max-height: 719px) {
   .pageHero {
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
     display: flex;
     align-items: center;
   }
