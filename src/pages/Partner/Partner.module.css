@@ -827,9 +827,17 @@
 .partnerForm select,
 .partnerForm textarea {
   background: rgba(4, 6, 10, 0.6) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.12) !important;
-  color: var(--white) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.38) !important;
+  /* Fixed colours: this card stays dark, but --white and --gray-* turn dark on
+     light-theme pages like this one, which hid the labels and typed text. */
+  color: #ffffff !important;
   border-radius: var(--r-md);
+  font-size: 1rem;
+}
+
+.partnerForm input::placeholder,
+.partnerForm textarea::placeholder {
+  color: #94a3b8;
 }
 
 .partnerForm select option {
@@ -846,8 +854,8 @@
 }
 
 .partnerForm label {
-  color: var(--gray-300) !important;
-  font-size: 0.85rem;
+  color: #e2e8f0 !important;
+  font-size: 0.92rem;
   font-weight: 600;
 }
 
