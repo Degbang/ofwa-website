@@ -255,12 +255,14 @@ interface PastEvent {
   meta: string;
 }
 
+// Newest first. Dates, places and photos come from OFWA's 2025 Annual Report
+// and event pages: https://commons.wikimedia.org/wiki/File:OFWA_2025_Annual_Report_(3).pdf
 const events: PastEvent[] = [
-  { date: 'Oct 21, 2025', title: 'AWMT Grand Hackathon Launch 2025', meta: '📍 Accra Hub · Oct 21 – Nov 23, 2025' },
-  { date: 'Nov 15, 2025', title: 'Africa Wikipedia Challenge 2025', meta: '📍 Kumasi Hub · Nov 15 – Dec 5, 2025' },
-  { date: 'Dec 2, 2025', title: "Open Knowledge Women's Summit", meta: '📍 Cape Coast · Dec 2, 2025' },
-  { date: 'Jan 10, 2026', title: 'AWC Edit-A-Thon — Accra Edition', meta: '📍 Accra Hub · Jan 10, 2026' },
-  { date: 'Jan 20, 2026', title: 'Digital Skills for Women Bootcamp', meta: '📍 UDS Hub, Tamale · Jan 20–25, 2026' },
+  { img: '/assets/images/event-agm-2025.webp', date: 'Dec 19, 2025', title: 'Annual General Meeting 2025', meta: '🏆 With the 2025 Community Awards' },
+  { img: '/assets/images/event-information-integrity-2025.webp', date: 'Nov 27, 2025', title: 'Information Integrity Workshop', meta: '📍 OFWA office, Accra' },
+  { img: '/assets/images/event-wikiskills-librarians-2025.webp', date: 'Aug 28–30, 2025', title: 'WikiSkills for Librarians', meta: '📍 OFWA office, Accra' },
+  { img: '/assets/images/event-afrocreatives-2025.webp', date: 'Aug 15, 2025', title: 'AfroCreatives WikiProject Launch', meta: '📍 OFWA office, Accra' },
+  { img: '/assets/images/event-africa-wiki-challenge-2025.webp', date: 'May 23, 2025', title: 'Africa Wiki Challenge 2025 Launch', meta: '📍 National Museum of Ghana, Accra' },
 ];
 
 const newsCards = diffNewsStories.slice(0, 3);
@@ -800,10 +802,11 @@ const Home: React.FC = () => {
                       {ev.img && (
                         <div className={styles.eventCardHImg}>
                           <img src={ev.img} alt={ev.title} />
+                          <span className={styles.eventDatePill}>{ev.date}</span>
                         </div>
                       )}
                       <div className={styles.eventCardHBody}>
-                        <span className={styles.eventDatePill}>{ev.date}</span>
+                        {!ev.img && <span className={styles.eventDatePill}>{ev.date}</span>}
                         <h3 className={styles.eventCardHTitle}>{ev.title}</h3>
                         <p className={styles.eventCardHMeta}>{ev.meta}</p>
                       </div>

@@ -45,7 +45,7 @@ const schools: GalleryPhoto[] = [
 const workshops: GalleryPhoto[] = [
   own('digital-skills-women', 'Digital Skills Workshop for Women', '50% 78%'),
   own('afrocreatives-2025-workshop', 'AfroCreatives workshop, 2025', '50% 65%'),
-  own('wikiskills-librarians', 'WikiSkills session at the Goethe-Institut'),
+  own('wikiskills-librarians', 'WikiSkills for Librarians at OFWA’s office'),
   fromPost('empowering-media-professionals-and-wikipedia-editors-to-combat-misinformation-ahead-of-ghanas-2024-elections', 'Journalists and editors tackling election misinformation, 2024'),
   fromPost(FILM, 'Wikipedia workshop for Ghana’s film industry, 2024', 4, '50% 70%'),
   fromPost('ofwa-kicks-off-the-year-with-train-the-trainers-2024-workshop', 'Train the Trainers, 2024'),
