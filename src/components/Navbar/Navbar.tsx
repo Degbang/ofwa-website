@@ -52,7 +52,7 @@ export const Navbar: React.FC = () => {
       setIsWhatsNewOpen(false);
     }, 280);
   };
-  const isWhatsNewActive = location.pathname === '/events' || location.pathname === '/news' || location.pathname === '/programs';
+  const isWhatsNewActive = location.pathname === '/events' || location.pathname === '/news' || location.pathname === '/programs' || location.pathname.startsWith('/blog');
 
   return (
     <nav className={`${styles.siteNav} ${scrolled ? styles.scrolled : ''}`} data-open={isOpen}>
@@ -116,6 +116,13 @@ export const Navbar: React.FC = () => {
                 onClick={closeMenu}
               >
                 News
+              </NavLink>
+              <NavLink
+                to="/blog"
+                className={({ isActive }) => `${styles.dropdownLink} ${isActive ? styles.dropdownActive : ''}`}
+                onClick={closeMenu}
+              >
+                Blog
               </NavLink>
             </div>
           </li>

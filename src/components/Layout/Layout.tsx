@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Navbar } from '../Navbar/Navbar';
 import { Footer } from '../Footer/Footer';
@@ -11,6 +11,13 @@ interface LayoutProps {
 export const Layout: React.FC<LayoutProps> = ({ children }) => {
   const { pathname } = useLocation();
   useFrameScroll();
+
+  // Blog pages scroll freely (see html.blog-page in global.css). This has to be
+  // set before the first paint: the footer is their only snap frame, so touch
+  // browsers would otherwise jump down to it while the page is still loading.
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle('blog-page', pathname.startsWith('/blog'));
+  }, [pathname]);
 
   // Scroll to top and handle body theme switching on route change
   useEffect(() => {

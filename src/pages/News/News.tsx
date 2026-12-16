@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import { DIFF_SEARCH_URL, diffNewsStories } from '../../data/diffNews';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
@@ -278,25 +279,36 @@ const News: React.FC = () => {
             <p className={styles.noPosts}>No stories found in this category.</p>
           )}
 
-          <div className={styles.loadMoreWrap}>
-            <div>
-              <p className={styles.archiveLabel}>Full archive</p>
-              <h2 className={styles.archiveTitle}>Continue reading on Wikimedia Diff</h2>
-              <p className={styles.archiveNote}>
-                Diff is the Wikimedia movement&apos;s community blog, run by the
-                Wikimedia Foundation. Volunteers and affiliates like OFWA post
-                project updates, event recaps and stories there.
-              </p>
+          <div className={styles.archives}>
+            <div className={styles.archive}>
+              <div>
+                <h2 className={styles.archiveTitle}>The OFWA Blog</h2>
+                <p className={styles.archiveNote}>
+                  Our own posts from 2018 to 2025: workshops, campaigns and contests.
+                </p>
+              </div>
+              <Link to="/blog" className={styles.loadMoreBtn}>
+                Read the blog
+                <ArrowRight size={17} aria-hidden="true" />
+              </Link>
             </div>
-            <a
-              href={DIFF_SEARCH_URL}
-              target="_blank"
-              rel="noreferrer"
-              className={styles.loadMoreBtn}
-            >
-              See all OFWA stories
-              <ExternalLink size={17} aria-hidden="true" />
-            </a>
+            <div className={styles.archive}>
+              <div>
+                <h2 className={styles.archiveTitle}>More on Wikimedia Diff</h2>
+                <p className={styles.archiveNote}>
+                  The Wikimedia movement&apos;s community blog, where OFWA posts today.
+                </p>
+              </div>
+              <a
+                href={DIFF_SEARCH_URL}
+                target="_blank"
+                rel="noreferrer"
+                className={styles.loadMoreBtn}
+              >
+                See all stories
+                <ExternalLink size={17} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </section>

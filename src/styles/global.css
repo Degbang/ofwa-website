@@ -34,6 +34,12 @@ html {
   }
 }
 
+/* Blog pages are read top to bottom; the footer must not pull readers past the text. */
+html.blog-page,
+html.blog-page body {
+  scroll-snap-type: none;
+}
+
 body {
   font-family: var(--font-body);
   color: var(--gray-300);

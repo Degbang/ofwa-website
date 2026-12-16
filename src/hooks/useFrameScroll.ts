@@ -74,7 +74,9 @@ export const useFrameScroll = () => {
       }
 
       const frames = getFrames();
-      if (frames.length === 0) return;
+      // With fewer than two frames there is nothing to step between: the footer is
+      // itself a frame, and on blog pages it is the only one.
+      if (frames.length < 2) return;
 
       const navH = getNavH();
       const currentY = window.scrollY;

@@ -1,0 +1,554 @@
+[
+  {
+    "slug": "we-are-hiring-media-strategist",
+    "title": "We Are Hiring: Media Strategist",
+    "date": "2025-03-03",
+    "description": "Please submit your resume, portfolio, and cover letter to hr@ofwafrica.org",
+    "cover": {
+      "src": "/assets/blog/we-are-hiring-media-strategist.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Media Strategist vacancy poster"
+    },
+    "closed": true
+  },
+  {
+    "slug": "we-are-hiring-programs-officer",
+    "title": "We Are Hiring: Programs Officer",
+    "date": "2025-01-10",
+    "description": "Interested candidates should submit their resume and cover letter to hr@ofwafrica.org by 20th January, 2025. Please include “Programs Officer Application”…",
+    "cover": {
+      "src": "/assets/blog/we-are-hiring-programs-officer.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Programs Officer vacancy poster"
+    },
+    "closed": true
+  },
+  {
+    "slug": "empowering-informed-citizenship-highlights-from-ghana-polls-2024-initiatives",
+    "title": "Empowering Informed Citizenship: Highlights from Ghana Polls 2024 Initiatives",
+    "date": "2024-12-15",
+    "description": "Open Foundation West Africa continues its mission of fostering informed and engaged citizenship through the Ghana Polls 2024 initiative. Two key events—a…",
+    "cover": {
+      "src": "/assets/blog/empowering-informed-citizenship-highlights-from-ghana-polls-2024-initiatives.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Ghana Polls 2024 participants outside a building"
+    }
+  },
+  {
+    "slug": "empowering-media-professionals-and-wikipedia-editors-to-combat-misinformation-ahead-of-ghanas-2024-elections",
+    "title": "Empowering Media Professionals and Wikipedia Editors to Combat Misinformation Ahead of Ghana’s 2024 Elections",
+    "date": "2024-12-09",
+    "description": "As part of the Ghana Polls 2024 initiative, Open Foundation West Africa (OFWA) hosted an insightful workshop on Tuesday, 19th November 2024, at our office…",
+    "cover": {
+      "src": "/assets/blog/empowering-media-professionals-and-wikipedia-editors-to-combat-misinformation-ahead-of-ghanas-2024-elections.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Journalists and editors at the misinformation workshop"
+    }
+  },
+  {
+    "slug": "open-foundation-west-africa-at-wiki-indaba-conference-2024-johannesburg",
+    "title": "Open Foundation West Africa at Wiki Indaba Conference 2024 Johannesburg",
+    "date": "2024-11-10",
+    "description": "The Wiki Indaba Conference 2024 in Johannesburg was a vibrant gathering, pulsating with the energy of African Wikimedians coming together to exchange…",
+    "cover": {
+      "src": "/assets/blog/open-foundation-west-africa-at-wiki-indaba-conference-2024-johannesburg.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "OFWA members at Wiki Indaba 2024"
+    }
+  },
+  {
+    "slug": "unlocking-the-power-of-digital-documentation-using-wikipedia-a-workshop-for-ghanas-film-industry",
+    "title": "Unlocking the Power of Digital Documentation Using Wikipedia: A Workshop for Ghana's Film Industry",
+    "date": "2024-08-26",
+    "description": "In an era where the preservation of cultural heritage is more critical than ever, Open Foundation West Africa proudly hosted a pivotal workshop to empower…",
+    "cover": {
+      "src": "/assets/blog/unlocking-the-power-of-digital-documentation-using-wikipedia-a-workshop-for-ghanas-film-industry.webp",
+      "width": 1280,
+      "height": 853,
+      "alt": "A speaker presenting at the film industry workshop"
+    }
+  },
+  {
+    "slug": "nurturing-minds-for-the-21st-century-insights-from-the-africa-wiki-challenge-2024-edition",
+    "title": "Nurturing Minds for the 21st Century: Insights from the Africa Wiki Challenge 2024 Edition",
+    "date": "2024-08-22",
+    "description": "The Africa Wiki Challenge, a unique and annual online campaign, is the brainchild of Open Foundation West Africa (OFWA). It stands out as a platform that…",
+    "cover": {
+      "src": "/assets/blog/nurturing-minds-for-the-21st-century-insights-from-the-africa-wiki-challenge-2024-edition.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Students crowding around a phone"
+    }
+  },
+  {
+    "slug": "ofwa-and-the-goethe-institut-ghana-partner-with-the-university-of-health-and-allied-science-library-department",
+    "title": "OFWA and the Goethe-Institut Ghana partner with the University Of Health and Allied Science library department",
+    "date": "2024-08-20",
+    "description": "In the spirit of collaboration, we launched the UHAS Wiki Club in partnership with the Goethe-Institut Ghana and the University of Health and Allied Science…",
+    "cover": {
+      "src": "/assets/blog/ofwa-and-the-goethe-institut-ghana-partner-with-the-university-of-health-and-allied-science-library-department.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "OFWA and Goethe-Institut team members with library staff"
+    }
+  },
+  {
+    "slug": "open-foundation-west-africa-ofwa-launches-university-tech-clubs-initiatives-to-introduce-students-to-wikimedia",
+    "title": "Open Foundation West Africa (OFWA) Launches University Tech Clubs Initiatives to Introduce Students to Wikimedia",
+    "date": "2024-07-05",
+    "description": "In an exciting new initiative, Open Foundation West Africa (OFWA) through the African Wikimedia Technical Community (AWMT) has launched tech clubs in…",
+    "cover": {
+      "src": "/assets/blog/open-foundation-west-africa-ofwa-launches-university-tech-clubs-initiatives-to-introduce-students-to-wikimedia.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Launch of WikiTech Clubs poster"
+    }
+  },
+  {
+    "slug": "africa-wiki-challenge-2024",
+    "title": "Africa Wiki Challenge 2024",
+    "date": "2024-05-14",
+    "description": "This year marks a milestone: the fourth edition of the Africa Wiki Challenge(AWC).",
+    "cover": {
+      "src": "/assets/blog/africa-wiki-challenge-2024.webp",
+      "width": 1280,
+      "height": 589,
+      "alt": "Africa Wiki Challenge 2024 banner"
+    }
+  },
+  {
+    "slug": "shine-her-light-campaign-telling-the-untold-story-of-the-african-woman",
+    "title": "Shine Her Light Campaign: Telling the Untold Story of the African Woman",
+    "date": "2024-04-15",
+    "description": "In celebration of African women's achievements and contributions to society, we launched the Shine Her Light Campaign, an initiative that focused on…",
+    "cover": {
+      "src": "/assets/blog/shine-her-light-campaign-telling-the-untold-story-of-the-african-woman.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Shine Her Light writing contest poster, 2024"
+    }
+  },
+  {
+    "slug": "wikimedia-tech-safari-program",
+    "title": "Wikimedia Tech Safari Program",
+    "date": "2024-03-19",
+    "description": "Hey there, are you an African tech enthusiast? Here is all you need to know about a tech program that seeks to engage, inform, and train participants on how…",
+    "cover": {
+      "src": "/assets/blog/wikimedia-tech-safari-program.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Wikimedia Tech Safari Program logo"
+    }
+  },
+  {
+    "slug": "ofwa-kicks-off-the-year-with-train-the-trainers-2024-workshop",
+    "title": "OFWA Kicks Off The Year With Train The Trainers 2024 Workshop",
+    "date": "2024-02-01",
+    "description": "OFWA initiated our inaugural in-person program with the annual Train the Trainer workshop (TOT). As we strive to expand our influence beyond Ghana's…",
+    "cover": {
+      "src": "/assets/blog/ofwa-kicks-off-the-year-with-train-the-trainers-2024-workshop.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "A trainer presenting to participants"
+    }
+  },
+  {
+    "slug": "highlights-from-our-annual-general-meeting-2023",
+    "title": "Highlights From Our Annual General Meeting 2023",
+    "date": "2024-01-22",
+    "description": "As we bid farewell to an eventful year, we are thrilled to share the highlights of our Annual General Meeting (AGM), the grand finale of an extraordinary…",
+    "cover": {
+      "src": "/assets/blog/highlights-from-our-annual-general-meeting-2023.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Two people shaking hands as an award is presented"
+    }
+  },
+  {
+    "slug": "ofwas-2023-annual-general-meeting-office-launch",
+    "title": "OFWA's 2023 Annual General Meeting & Office Launch",
+    "date": "2023-12-07",
+    "description": "It's almost that time of the year again and we are officially inviting you to our 2023 Annual General Meeting and for a delightful luncheon celebrating the…",
+    "cover": {
+      "src": "/assets/blog/ofwas-2023-annual-general-meeting-office-launch.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Invitation to OFWA’s 2023 Annual General Meeting"
+    }
+  },
+  {
+    "slug": "empowering-education-presbyterian-boys-senior-high-schools-kiwix-project-revolutionizes-learning",
+    "title": "Empowering Education: Presbyterian Boys' Senior High School's Kiwix Project Revolutionizes Learning",
+    "date": "2023-11-28",
+    "description": "The foundation of empowerment is education and the learning process is greatly influenced by one's ability to access educational resources. With the Kiwix…",
+    "cover": {
+      "src": "/assets/blog/empowering-education-presbyterian-boys-senior-high-schools-kiwix-project-revolutionizes-learning.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "A trainer helping students at computers"
+    }
+  },
+  {
+    "slug": "open-foundation-west-africa-launches-the-ethiopian-user-wiki-group-through-the-africa-day-campaign",
+    "title": "Open Foundation West Africa Launches the Ethiopian User Wiki Group through the Africa Day Campaign",
+    "date": "2023-11-28",
+    "description": "In a significant stride toward fostering open knowledge across the African continent, Open Foundation West Africa (OFWA) has extended its reach from West to…",
+    "cover": {
+      "src": "/assets/blog/open-foundation-west-africa-launches-the-ethiopian-user-wiki-group-through-the-africa-day-campaign.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Wikimedia User Group Ethiopia members"
+    }
+  },
+  {
+    "slug": "kiwix4schools-project-at-secondary-schools-in-the-eastern-region",
+    "title": "Kiwix4schools Project at Secondary Schools in the Eastern Region",
+    "date": "2023-11-28",
+    "description": "As of 2017, we at Open Foundation West Africa have been actively pushing the Kiwix4schools initiative in Ghana and further advanced to reach the rest of the…",
+    "cover": {
+      "src": "/assets/blog/kiwix4schools-project-at-secondary-schools-in-the-eastern-region.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Students working at their desks around a projector screen"
+    }
+  },
+  {
+    "slug": "accra-world-book-capital-introduction-to-wikipedia-training",
+    "title": "Accra World Book Capital: Introduction to Wikipedia Training",
+    "date": "2023-11-14",
+    "description": "The United Nations Educational Scientific and Cultural Organization (UNESCO) esteemed and highly competitive World Book Capital for promotion of 'book…",
+    "cover": {
+      "src": "/assets/blog/accra-world-book-capital-introduction-to-wikipedia-training.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Participants at the Accra World Book Capital Wikipedia training"
+    }
+  },
+  {
+    "slug": "africa-day-campaign-storms-africa",
+    "title": "Africa Day Campaign storms Africa",
+    "date": "2023-10-06",
+    "description": "The African continent is embedded with rich culture, fascinating history and abundant resources. However, the online representation of these key elements of…",
+    "cover": {
+      "src": "/assets/blog/africa-day-campaign-storms-africa.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Africa Wiki Challenge infographic with a map of participating countries"
+    }
+  },
+  {
+    "slug": "kiwix4schools-mentorship-africa-graduation-ceremony-of-mentors",
+    "title": "Kiwix4Schools Mentorship Africa (Graduation Ceremony of Mentors)",
+    "date": "2023-05-10",
+    "description": "The Kiwix4schools Mentorship Africa program has taken off with a bang!!! We are over the moon to reveal that our outstanding mentors are all fired up and…",
+    "cover": {
+      "src": "/assets/blog/kiwix4schools-mentorship-africa-graduation-ceremony-of-mentors.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Kiwix Africa mentorship graduation poster"
+    }
+  },
+  {
+    "slug": "wiki-skills-for-librarians-and-educators-workshop",
+    "title": "Wiki skills for librarians and educators workshop",
+    "date": "2023-04-17",
+    "description": "As part of our visionary mission to raise awareness about open resources, promote their widespread adoption, and share the benefits of contributing to the…",
+    "cover": {
+      "src": "/assets/blog/wiki-skills-for-librarians-and-educators-workshop.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "A trainer presenting to librarians and educators"
+    }
+  },
+  {
+    "slug": "safer-internet-day-2023-workshop-at-labone-senior-high-school",
+    "title": "Safer Internet Day 2023 workshop at Labone Senior High School",
+    "date": "2023-03-09",
+    "description": "In commemoration of the Safer Internet Day 2023, the Internet Society Ghana Chapter collaborated with us to host a workshop at the Labone Senior High…",
+    "cover": {
+      "src": "/assets/blog/safer-internet-day-2023-workshop-at-labone-senior-high-school.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Students in a full assembly hall"
+    }
+  },
+  {
+    "slug": "join-the-kiwix4schools-africa-mentorship-program-launch-event",
+    "title": "Join the Kiwix4Schools Africa Mentorship Program Launch Event",
+    "date": "2023-03-09",
+    "description": "The Kiwix4Schools Africa Mentorship Program is set to launch on the 16th of March 2023, and it promises to be a game-changer in the education sector in…",
+    "cover": {
+      "src": "/assets/blog/join-the-kiwix4schools-africa-mentorship-program-launch-event.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Poster for the Kiwix Africa mentorship program launch, with its speakers"
+    }
+  },
+  {
+    "slug": "train-the-trainers-workshop-2023",
+    "title": "Train the Trainers Workshop 2023",
+    "date": "2023-01-31",
+    "description": "For us at OFWA we kickstarted the year with our first in-person program by hosting the annual Train the Trainer workshop (TOT). In our pursuit to extend our…",
+    "cover": {
+      "src": "/assets/blog/train-the-trainers-workshop-2023.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Train the Trainers participants in OFWA shirts"
+    }
+  },
+  {
+    "slug": "book-exchange-booth-launched",
+    "title": "Book Exchange Booth Launched",
+    "date": "2022-08-22",
+    "description": "On Friday 19th of August, 2022 Open Foundation West Africa (OFWA) officially launched the Book Exchange Booth in partnership with the ARA Children…",
+    "cover": {
+      "src": "/assets/blog/book-exchange-booth-launched.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "OFWA volunteers looking through books at the pink exchange booth"
+    }
+  },
+  {
+    "slug": "african-wikimedia-technical-community-hackathon",
+    "title": "African Wikimedia Technical Community Hackathon",
+    "date": "2022-08-08",
+    "description": "The African WikiMedia Technical Community Hackathon is a hybrid two day event that hosted developers, translators, testers and other technical documentation…",
+    "cover": {
+      "src": "/assets/blog/african-wikimedia-technical-community-hackathon.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Hackathon participants posing as a group"
+    }
+  },
+  {
+    "slug": "wikiforhumanrights-workshop",
+    "title": "WikiForHumanRights Workshop",
+    "date": "2022-07-04",
+    "description": "We partnered with the Youth Climate Council Ghana to organise a 2-day workshop to build the capacity of their members on Wikipedia and its sister projects…",
+    "cover": {
+      "src": "/assets/blog/wikiforhumanrights-workshop.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "WikiForHumanRights workshop participants outdoors"
+    }
+  },
+  {
+    "slug": "ofwa-launches-kiwix4schools-project-2022",
+    "title": "OFWA Launches Kiwix4Schools Project 2022",
+    "date": "2022-06-10",
+    "description": "Imagine a world where educational content is made open and accessible to all. Imagine a world where educational content can be accessed without the use of…",
+    "cover": {
+      "src": "/assets/blog/ofwa-launches-kiwix4schools-project-2022.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Students watching a projected lesson in a classroom"
+    }
+  },
+  {
+    "slug": "launch-of-africa-wiki-challenge-2022",
+    "title": "Launch of Africa Wiki Challenge 2022",
+    "date": "2022-05-11",
+    "description": "The beauty of Africa roots in the consolidation of rich cultures and the sundry of diverse lifestyles. This makes the continent an empire of lovely people…",
+    "cover": {
+      "src": "/assets/blog/launch-of-africa-wiki-challenge-2022.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Official launch poster for Africa Wiki Challenge 2022"
+    }
+  },
+  {
+    "slug": "sheroes-of-africa",
+    "title": "Sheroes of Africa",
+    "date": "2022-02-25",
+    "description": "The development of Africa was attained by several significant contributions by great individuals who have the continent at heart. The study of African…",
+    "cover": {
+      "src": "/assets/blog/sheroes-of-africa.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Sheroes of Africa writing contest poster, March to April 2022"
+    }
+  },
+  {
+    "slug": "africa-wiki-challenge-2022",
+    "title": "Africa Wiki Challenge 2022",
+    "date": "2022-02-03",
+    "description": "The second edition of the Africa Wiki Challenge calls on the participation of organizers, individuals, user groups, and anyone interested in the proper…",
+    "cover": {
+      "src": "/assets/blog/africa-wiki-challenge-2022.webp",
+      "width": 1280,
+      "height": 589,
+      "alt": "Africa Wiki Challenge 2022 banner: Projecting African Culture"
+    }
+  },
+  {
+    "slug": "winners-of-africa-wiki-challenge-2021",
+    "title": "Winners of Africa Wiki Challenge 2021",
+    "date": "2021-12-07",
+    "description": "We are excited to share the results of the maiden edition of the Africa Wiki Challenge. Africa Wiki challenge is a campaign that seeks to bridge Africa's…",
+    "cover": {
+      "src": "/assets/blog/winners-of-africa-wiki-challenge-2021.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Poster naming the top winners of Africa Wiki Challenge 2021"
+    }
+  },
+  {
+    "slug": "call-for-project-manager-for-the-wikidata-for-education-project",
+    "title": "Call for Project Manager for the Wikidata for Education Project",
+    "date": "2021-11-02",
+    "description": "How to Apply: Send CV and Cover letter to nsaad@wikimedia.org",
+    "cover": {
+      "src": "/assets/blog/call-for-project-manager-for-the-wikidata-for-education-project.webp",
+      "width": 640,
+      "height": 450,
+      "alt": "Project Manager vacancy poster"
+    },
+    "closed": true
+  },
+  {
+    "slug": "founders-day-ghana-dti-writing-contest-2021",
+    "title": "Founders Day Ghana - DTI Writing Contest 2021",
+    "date": "2021-09-06",
+    "description": "Apart from the famous Big Six of Ghana and a few heroes that contributed to the independence of Ghana, which other pioneer is being projected on the internet???",
+    "cover": {
+      "src": "/assets/blog/founders-day-ghana-dti-writing-contest-2021.webp",
+      "width": 1024,
+      "height": 1024,
+      "alt": "Founders’ Day Ghana Writing Contest poster, August 2021"
+    }
+  },
+  {
+    "slug": "wiki-loves-festivals-2021",
+    "title": "Wiki Loves Festivals 2021",
+    "date": "2021-07-09",
+    "description": "How often do you witness and capture the display of rich culture, beautiful faces, magnificent ancient traditions, and charming ornaments exhibited during…",
+    "cover": {
+      "src": "/assets/blog/wiki-loves-festivals-2021.webp",
+      "width": 1080,
+      "height": 1080,
+      "alt": "Wiki Loves Festivals poster, July to October 2021"
+    }
+  },
+  {
+    "slug": "wiki-club-ashesi-welcomes-onboard-a-new-patron",
+    "title": "Wiki Club Ashesi Welcomes Onboard a New Patron",
+    "date": "2020-04-14",
+    "description": "Wiki Club Ashesi under the umbrella of Open Foundation West Africa was founded in 2017 by Edith Violet Naisubi who, at the time was a sophomore at Ashesi…",
+    "cover": {
+      "src": "/assets/blog/wiki-club-ashesi-welcomes-onboard-a-new-patron.webp",
+      "width": 261,
+      "height": 215,
+      "alt": "Wiki Club Ashesi’s new patron"
+    },
+    "author": "Ruby Damenshie Brown"
+  },
+  {
+    "slug": "wikipedia-belongs-in-education-to-debunk-the-myths",
+    "title": "Wikipedia belongs in Education to Debunk the Myths",
+    "date": "2020-03-02",
+    "description": "Wikipedia mirrors the world, the biases that exist in the world also come to play in Wikipedia.",
+    "cover": {
+      "src": "/assets/blog/wikipedia-belongs-in-education-to-debunk-the-myths.webp",
+      "width": 911,
+      "height": 618,
+      "alt": "Three OFWA members standing together"
+    },
+    "author": "Vanessa Otchere"
+  },
+  {
+    "slug": "summer-open-school-2018-round-up-why-participants-were-thrilled",
+    "title": "Summer Open School 2018 Round Up: Why Participants Were Thrilled!",
+    "date": "2018-09-30",
+    "description": "Ever seen participants bursting with so much excitement learning about the Open Movement for the first time? Ever witnessed young people so obsessed with…",
+    "cover": {
+      "src": "/assets/blog/summer-open-school-2018-round-up-why-participants-were-thrilled.webp",
+      "width": 640,
+      "height": 426,
+      "alt": "Summer Open School 2018 participants on the steps of a building"
+    },
+    "author": "Pamela Ofori-Boateng"
+  },
+  {
+    "slug": "bbc-in-conversation-with-felix-nartey-on-closing-africas-content-gap-on-wikipedia",
+    "title": "BBC In Conversation With Felix Nartey On Closing Africa's Content Gap On Wikipedia",
+    "date": "2018-09-30",
+    "description": "Wikimania 2018 was the first of its kind in sub-Saharan Africa and diverse news about the annual event was nothing short of exciting and educational. At…",
+    "cover": {
+      "src": "/assets/blog/bbc-in-conversation-with-felix-nartey-on-closing-africas-content-gap-on-wikipedia.webp",
+      "width": 1024,
+      "height": 683,
+      "alt": "Felix Nartey, co-founder of OFWA"
+    },
+    "author": "Pamela Ofori-Boateng"
+  },
+  {
+    "slug": "ofwa-launches-wikipedia-for-schools-programme-with-african-science-academy",
+    "title": "OFWA Launches Wikipedia For Schools Programme With African Science Academy",
+    "date": "2018-09-02",
+    "description": "Open Foundation West Africa (OFWA) has launched a Wikipedia for Schools Programme with the African Science Academy (ASA).",
+    "cover": {
+      "src": "/assets/blog/ofwa-launches-wikipedia-for-schools-programme-with-african-science-academy.webp",
+      "width": 1280,
+      "height": 853,
+      "alt": "Students and OFWA volunteers in a classroom"
+    },
+    "author": "Pamela Ofori-Boateng"
+  },
+  {
+    "slug": "why-is-it-difficult-to-find-new-editors-for-wikipedia",
+    "title": "Why is it difficult to find new editors for Wikipedia?",
+    "date": "2018-08-29",
+    "description": "Getting new editors who would be dedicated to advancing the course of Wikipedia has never been easy, not to talk about retention of new recruits.",
+    "cover": {
+      "src": "/assets/blog/why-is-it-difficult-to-find-new-editors-for-wikipedia.webp",
+      "width": 1158,
+      "height": 648,
+      "alt": "The Wikipedia article about Africa"
+    },
+    "author": "Pamela Ofori-Boateng"
+  },
+  {
+    "slug": "training-for-young-and-experienced-volunteers-in-ghana",
+    "title": "Training for Young and Experienced Volunteers in Ghana",
+    "date": "2018-08-27",
+    "description": "When Felix Nartey, co-founder of Open Foundation West Africa (OFWA), encouraged me not to miss Asaf Bartov’s visit to Ghana, I thought it was one of his…",
+    "cover": {
+      "src": "/assets/blog/training-for-young-and-experienced-volunteers-in-ghana.webp",
+      "width": 800,
+      "height": 532,
+      "alt": "Volunteers at the training session"
+    },
+    "author": "Pamela Ofori-Boateng"
+  },
+  {
+    "slug": "ofwa-strikes-relationship-with-university-of-ghana-on-wep",
+    "title": "OFWA Strikes Relationship With University Of Ghana On WEP",
+    "date": "2018-07-27",
+    "description": "Open Foundation West Africa (OFWA), and Asaf Bartov, Senior Programme Officer Emerging Communities, Wikimedia Foundation held fruitful discussions with the…",
+    "cover": {
+      "src": "/assets/blog/ofwa-strikes-relationship-with-university-of-ghana-on-wep.webp",
+      "width": 800,
+      "height": 532,
+      "alt": "OFWA team members with University of Ghana staff"
+    },
+    "author": "Pamela Ofori-Boateng"
+  },
+  {
+    "slug": "2nd-edition-of-africa-wikimedia-developers-project-held-in-cote-divoire",
+    "title": "2nd Edition of Africa Wikimedia Developers Project Held in Côte d’Ivoire",
+    "date": "2018-07-27",
+    "description": "The Africa Wikimedia Developers Project (AWMD) organized its second workshop in Cote d’ivoire last week after the first edition was held in Ghana last year.",
+    "cover": {
+      "src": "/assets/blog/2nd-edition-of-africa-wikimedia-developers-project-held-in-cote-divoire.webp",
+      "width": 800,
+      "height": 533,
+      "alt": "Three participants in Africa Wikimedia Developers shirts"
+    },
+    "author": "Pamela Ofori-Boateng"
+  }
+]

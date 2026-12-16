@@ -58,8 +58,7 @@
 }
 
 .pageHeroKicker,
-.postsEyebrow,
-.archiveLabel {
+.postsEyebrow {
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -191,7 +190,7 @@
   min-height: calc(100vh - var(--nav-h));
   min-height: calc(100dvh - var(--nav-h));
   background: var(--dark);
-  padding: 28px 0;
+  padding: 20px 0;
   overflow: hidden;
   scroll-snap-align: start;
   scroll-snap-stop: always;
@@ -210,8 +209,7 @@
   max-width: 640px;
 }
 
-.postsEyebrow,
-.archiveLabel {
+.postsEyebrow {
   color: var(--orange);
   margin-bottom: 10px;
 }
@@ -257,7 +255,7 @@
   display: flex;
   gap: 28px;
   width: 100%;
-  margin: 0 0 22px;
+  margin: 0 0 16px;
   border-bottom: 1px solid rgba(127, 127, 127, 0.22);
   overflow-x: auto;
   scrollbar-width: none;
@@ -361,7 +359,7 @@
   justify-content: space-between;
   width: 100%;
   gap: 12px;
-  margin-bottom: 15px;
+  margin-bottom: 10px;
 }
 
 .newsTag {
@@ -396,7 +394,7 @@
   color: var(--gray-400);
   font-size: 0.82rem;
   line-height: 1.5;
-  margin-bottom: 24px;
+  margin-bottom: 12px;
 }
 
 .newsLink {
@@ -424,31 +422,36 @@
   text-align: center;
 }
 
-.loadMoreWrap {
+.archives {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 16px;
+}
+
+.archive {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 32px;
-  margin-top: 24px;
-  padding: 18px 0;
-  border-top: 1px solid rgba(127, 127, 127, 0.22);
-  border-bottom: 1px solid rgba(127, 127, 127, 0.22);
+  gap: 24px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: var(--dark3);
 }
 
 .archiveTitle {
   color: var(--white);
   font-family: var(--font-heading);
-  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-size: 1.35rem;
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.2;
 }
 
 .archiveNote {
   color: var(--gray-400);
   font-size: 0.92rem;
-  line-height: 1.6;
-  max-width: 62ch;
-  margin-top: 8px;
+  line-height: 1.5;
+  margin-top: 4px;
 }
 
 .loadMoreBtn {
@@ -472,6 +475,10 @@
 }
 
 @media (max-width: 900px) {
+  .archives {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .heroInner {
     gap: 72px;
   }
@@ -553,16 +560,13 @@
     padding: 19px;
   }
 
-  .loadMoreWrap {
-    margin-top: 22px;
-    padding: 18px 0 0;
-    border-bottom: 0;
+  .archives {
+    gap: 12px;
+    margin-top: 20px;
   }
 
-  .loadMoreWrap {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
+  .archive {
+    padding: 14px 16px;
   }
 
   .archiveTitle {
@@ -570,11 +574,7 @@
   }
 
   .archiveNote {
-    font-size: 0.85rem;
-  }
-
-  .loadMoreBtn {
-    width: 100%;
+    display: none;
   }
 }
 

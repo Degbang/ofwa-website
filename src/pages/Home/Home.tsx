@@ -284,7 +284,7 @@ const TESTIMONIALS: Testimonial[] = [
     name: 'Pamela Ofori-Boateng',
     role: 'News editor · Ghana',
     // archived copy: the original was on the old ofwafrica.org site this one replaces
-    source: 'https://web.archive.org/web/20261028091424/https://ofwafrica.org/blog/training-for-young-and-experienced-volunteers-in-ghana',
+    source: '/blog/training-for-young-and-experienced-volunteers-in-ghana',
   },
   {
     quote: 'Being part of this project means preserving history.',

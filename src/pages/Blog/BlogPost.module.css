@@ -1,0 +1,259 @@
+.page {
+  padding: 40px 0 72px;
+  background: var(--dark);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+  gap: 56px;
+  align-items: center;
+  margin-bottom: 48px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 12px;
+  color: #a85508;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.back:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.title {
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  font-weight: 850;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 20px;
+  color: var(--gray-300);
+  font-size: 1rem;
+}
+
+.closed {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-radius: var(--r-sm);
+  background: var(--dark3);
+  color: var(--gray-100);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Most covers are only 640px wide, so they sit beside the title at a size
+   they can fill cleanly. Posters keep their full shape. */
+.cover {
+  width: 100%;
+  max-height: 440px;
+  border-radius: var(--r-md);
+  object-fit: contain;
+  object-position: center;
+}
+
+.body {
+  width: min(700px, 92vw);
+  min-height: 40vh;
+  margin: 0 auto;
+  color: var(--gray-200);
+  font-size: 1.1rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.body p + p,
+.body ul + p,
+.body ol + p {
+  margin-top: 1.15em;
+}
+
+.body h2 {
+  margin: 1.7em 0 0.55em;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.body h3 {
+  margin: 1.4em 0 0.4em;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.body > h2:first-child {
+  margin-top: 0;
+}
+
+.body strong {
+  color: var(--white);
+  font-weight: 700;
+}
+
+.body a {
+  color: #a85508;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.body a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.body ul,
+.body ol {
+  margin: 0.8em 0 1.2em;
+  padding-left: 1.3em;
+  list-style: disc;
+}
+
+.body ol {
+  list-style: decimal;
+}
+
+.body li {
+  margin: 0.4em 0;
+  padding-left: 0.2em;
+}
+
+.body li::marker {
+  color: var(--orange-dk);
+}
+
+.body li ul {
+  margin: 0.3em 0 0.6em;
+  list-style: circle;
+}
+
+.body figure {
+  display: grid;
+  gap: 12px;
+  margin: 1.8em 0;
+}
+
+.body figure img {
+  width: auto;
+  max-width: 100%;
+  max-height: 560px;
+  margin: 0 auto;
+  border-radius: var(--r-md);
+}
+
+/* Two pictures sit side by side; three or more become an even grid. */
+.body figure:has(img:nth-child(2)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.body figure:has(img:nth-child(3)) img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 64px;
+}
+
+.moreLink {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 10px;
+  border-radius: var(--r-md);
+  background: var(--dark2);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease;
+}
+
+.moreLink:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.moreLink img {
+  flex: 0 0 128px;
+  width: 128px;
+  height: 90px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.moreLabel {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--gray-400);
+  font-size: 0.85rem;
+}
+
+.moreTitle {
+  display: block;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.back:focus-visible,
+.moreLink:focus-visible,
+.body a:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding: 24px 0 48px;
+  }
+
+  .header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  .body {
+    font-size: 1.05rem;
+  }
+
+  .more {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 48px;
+  }
+
+  .moreLink img {
+    flex-basis: 104px;
+    width: 104px;
+    height: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moreLink {
+    transition: none;
+  }
+}
