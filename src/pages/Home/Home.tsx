@@ -241,18 +241,26 @@ const galleryThumbs = [
 ];
 
 const videos = [
-  { id: 'cXnO3a2_bLU', img: '/assets/images/hub-photo-3.png', title: 'Africa Wiki Challenge 2022', desc: "OFWA presents the 2nd edition of Africa's open knowledge writing contest" },
-  { id: 'qmLD3DQB52c', img: '/assets/images/hub-photo-4.png', title: 'KIWIX4Schools Initiative', desc: 'Bringing offline Wikipedia and open educational resources to schools across Ghana' },
-  { id: '_P-fbzWqNy8', img: '/assets/images/blog-photo-1.png', title: 'OFWA × National Film Authority', desc: "Creating Wikipedia visibility for Ghana's actors and film industry professionals" },
+  { id: 'cXnO3a2_bLU', img: '/assets/images/video-africa-wiki-challenge-2022.webp', title: 'Africa Wiki Challenge 2022', desc: "OFWA presents the 2nd edition of Africa's open knowledge writing contest" },
+  { id: 'qmLD3DQB52c', img: '/assets/images/video-kiwix4schools.webp', title: 'KIWIX4Schools Initiative', desc: 'Bringing offline Wikipedia and open educational resources to schools across Ghana' },
+  { id: '_P-fbzWqNy8', img: '/assets/images/video-national-film-authority.webp', title: 'OFWA × National Film Authority', desc: "Creating Wikipedia visibility for Ghana's actors and film industry professionals" },
 ];
 
 
-const events = [
-  { img: '/assets/images/hub-photo-4.png', date: 'Oct 21, 2025', title: 'AWMT Grand Hackathon Launch 2025', meta: '📍 Accra Hub · Oct 21 – Nov 23, 2025' },
-  { img: '/assets/images/hub-photo-3.png', date: 'Nov 15, 2025', title: 'Africa Wikipedia Challenge 2025', meta: '📍 Kumasi Hub · Nov 15 – Dec 5, 2025' },
-  { img: '/assets/images/hub-photo-2.png', date: 'Dec 2, 2025', title: "Open Knowledge Women's Summit", meta: '📍 Cape Coast · Dec 2, 2025' },
-  { img: '/assets/images/blog-photo-1.png', date: 'Jan 10, 2026', title: 'AWC Edit-A-Thon — Accra Edition', meta: '📍 Accra Hub · Jan 10, 2026' },
-  { img: '/assets/images/hub-photo-1.png', date: 'Jan 20, 2026', title: 'Digital Skills for Women Bootcamp', meta: '📍 UDS Hub, Tamale · Jan 20–25, 2026' },
+interface PastEvent {
+  /** Only a photo taken at this event. Leave it out if there isn't one. */
+  img?: string;
+  date: string;
+  title: string;
+  meta: string;
+}
+
+const events: PastEvent[] = [
+  { date: 'Oct 21, 2025', title: 'AWMT Grand Hackathon Launch 2025', meta: '📍 Accra Hub · Oct 21 – Nov 23, 2025' },
+  { date: 'Nov 15, 2025', title: 'Africa Wikipedia Challenge 2025', meta: '📍 Kumasi Hub · Nov 15 – Dec 5, 2025' },
+  { date: 'Dec 2, 2025', title: "Open Knowledge Women's Summit", meta: '📍 Cape Coast · Dec 2, 2025' },
+  { date: 'Jan 10, 2026', title: 'AWC Edit-A-Thon — Accra Edition', meta: '📍 Accra Hub · Jan 10, 2026' },
+  { date: 'Jan 20, 2026', title: 'Digital Skills for Women Bootcamp', meta: '📍 UDS Hub, Tamale · Jan 20–25, 2026' },
 ];
 
 const newsCards = diffNewsStories.slice(0, 3);
@@ -789,11 +797,13 @@ const Home: React.FC = () => {
                 <div className={`${styles.eventsRow} reveal`}>
                   {events.map((ev, i) => (
                     <div key={i} className={styles.eventCardH}>
-                      <div className={styles.eventCardHImg}>
-                        <img src={ev.img} alt={ev.title} />
-                        <span className={styles.eventDatePill}>{ev.date}</span>
-                      </div>
+                      {ev.img && (
+                        <div className={styles.eventCardHImg}>
+                          <img src={ev.img} alt={ev.title} />
+                        </div>
+                      )}
                       <div className={styles.eventCardHBody}>
+                        <span className={styles.eventDatePill}>{ev.date}</span>
                         <h3 className={styles.eventCardHTitle}>{ev.title}</h3>
                         <p className={styles.eventCardHMeta}>{ev.meta}</p>
                       </div>
@@ -828,11 +838,11 @@ const Home: React.FC = () => {
               >
                 <div className={styles.newsCardImg}>
                   <img
-                    src={nc.image || '/assets/images/blog-photo-1.png'}
+                    src={nc.image || '/assets/gallery/accra-wiki-hub-2025.webp'}
                     alt=""
                     loading="lazy"
                     onError={(event) => {
-                      event.currentTarget.src = '/assets/images/blog-photo-1.png';
+                      event.currentTarget.src = '/assets/gallery/accra-wiki-hub-2025.webp';
                     }}
                   />
                   <div className={styles.newsCardOverlay} />

@@ -6,7 +6,7 @@ import { useScrollReveal } from '../../hooks/useScrollReveal';
 import styles from './News.module.css';
 import newsCover from '../../assets/web/news-cover.webp';
 
-const FALLBACK_IMAGE = '/assets/images/blog-photo-1.png';
+const FALLBACK_IMAGE = '/assets/gallery/accra-wiki-hub-2025.webp';
 const VISIBLE_STORY_COUNT = 10;
 
 const categories = [
