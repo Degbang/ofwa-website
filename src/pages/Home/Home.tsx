@@ -283,7 +283,6 @@ const TESTIMONIALS: Testimonial[] = [
     quote: 'I got introduced to editing Wikipedia not so long ago and I have been learning how to do that from local volunteers from OFWA… They have been amazing at taking time to give me the necessary training and support I need as a news editor.',
     name: 'Pamela Ofori-Boateng',
     role: 'News editor · Ghana',
-    // archived copy: the original was on the old ofwafrica.org site this one replaces
     source: '/blog/training-for-young-and-experienced-volunteers-in-ghana',
   },
   {
