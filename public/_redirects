@@ -1,0 +1,12 @@
+# Addresses from the old ofwafrica.org site, so existing links and search
+# results land somewhere sensible instead of on the home page.
+/about-us           /about     301
+/programs-projects  /programs  301
+
+# Temporary (302): the old posts and campaign pages are not on this site yet.
+/blogs              /news      302
+/current-campaign   /programs  302
+/past-campaigns     /programs  302
+/wiki               /programs  302
+/anniversary        /about     302
+/blog/*             /news      302
