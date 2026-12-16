@@ -84,6 +84,15 @@
   color: #ffffff !important;
 }
 
+.captionLink {
+  margin-left: 14px;
+  color: #ff9f43;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
 .counter {
   font-family: var(--font-heading);
   font-size: 0.82rem;

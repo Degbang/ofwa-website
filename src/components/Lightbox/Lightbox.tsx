@@ -1,10 +1,13 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import styles from './Lightbox.module.css';
 
 interface ImageItem {
   full: string;
   alt: string;
+  /** Page that tells the story behind the photo. */
+  link?: string;
 }
 
 interface LightboxProps {
@@ -86,7 +89,14 @@ export const Lightbox: React.FC<LightboxProps> = ({
         />
 
         <div className={styles.captionBar}>
-          <p className={styles.captionText}>{currentImage.alt || 'Open Foundation West Africa'}</p>
+          <p className={styles.captionText}>
+            {currentImage.alt || 'Open Foundation West Africa'}
+            {currentImage.link && (
+              <Link className={styles.captionLink} to={currentImage.link}>
+                Read the story
+              </Link>
+            )}
+          </p>
           <span className={styles.counter}>{currentIndex + 1} / {images.length}</span>
         </div>
 
