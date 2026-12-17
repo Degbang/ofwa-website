@@ -5,12 +5,9 @@ import { useScrollReveal } from '../../hooks/useScrollReveal';
 import styles from './About.module.css';
 import clsx from 'clsx';
 
-// One name and one sentence per value — nothing else competes with them.
+// In this order the first letters spell AETIC, OFWA's own name for its values:
+// https://meta.wikimedia.org/wiki/Open_Foundation_West_Africa/About
 const values = [
-  {
-    title: 'Collaboration',
-    body: 'We believe in the power of the collective, co-creating solutions through meaningful partnerships rather than working in silos.',
-  },
   {
     title: 'Afro-heritage',
     body: 'We root our work in the pride of our identity, ensuring African narratives are owned, shaped, and told by Africans.',
@@ -20,12 +17,16 @@ const values = [
     body: 'We dismantle barriers to participation, creating a welcoming space where diverse voices are amplified, respected, and heard.',
   },
   {
+    title: 'Transparency',
+    body: 'We work in the open with integrity, building trust by making our decisions, processes, and finances visible to our community and partners.',
+  },
+  {
     title: 'Innovation',
     body: 'We create platforms and embrace forward-thinking solutions, leveraging new technologies to find effective ways to capture and share knowledge.',
   },
   {
-    title: 'Transparency',
-    body: 'We work in the open with integrity, building trust by making our decisions, processes, and finances visible to our community and partners.',
+    title: 'Collaboration',
+    body: 'We believe in the power of the collective, co-creating solutions through meaningful partnerships rather than working in silos.',
   },
 ];
 
@@ -71,6 +72,7 @@ const ValueLamps: React.FC = () => {
           style={{ '--i': i } as React.CSSProperties}
         >
           <span className={styles.valueLamp} aria-hidden="true" />
+          <span className={styles.valueLetter} aria-hidden="true">{v.title[0]}</span>
           <h3 className={styles.valueTitle}>{v.title}</h3>
           <p className={styles.valueBody}>{v.body}</p>
         </li>

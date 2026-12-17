@@ -375,6 +375,18 @@
   transition: opacity 0.35s ease var(--d);
 }
 
+/* The five initials spell AETIC across the row. */
+.valueLetter {
+  font-family: var(--font-heading);
+  font-size: clamp(5rem, 8vw, 8.5rem);
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.08);
+  margin-bottom: clamp(12px, 2vh, 24px);
+  transition: color 0.6s ease var(--d), text-shadow 0.6s ease var(--d);
+}
+
 .valueTitle {
   font-family: var(--font-heading);
   font-size: clamp(1.45rem, 1.9vw, 2rem);
@@ -400,6 +412,10 @@
 
 .valueLit .valueLamp { opacity: 1; }
 .valueLit::after { opacity: 0.8; }
+.valueLit .valueLetter {
+  color: var(--lamp-hot);
+  text-shadow: 0 0 44px rgba(255, 159, 67, 0.45);
+}
 .valueLit .valueTitle {
   color: #ffffff;
   text-shadow: 0 0 28px rgba(255, 159, 67, 0.3);
@@ -413,11 +429,16 @@
 @media (hover: hover) and (pointer: fine) {
   .valueListSettled:hover .value::after { opacity: 0.3; }
   .valueListSettled:hover .value .valueLamp { opacity: 0.4; }
+  .valueListSettled:hover .value .valueLetter { color: rgba(255, 159, 67, 0.5); text-shadow: none; }
   .valueListSettled:hover .value .valueTitle { color: rgba(255, 255, 255, 0.5); text-shadow: none; }
   .valueListSettled:hover .value .valueBody { color: rgba(255, 255, 255, 0.46); }
 
   .valueListSettled .value:hover::after { opacity: 1; }
   .valueListSettled .value:hover .valueLamp { opacity: 1; }
+  .valueListSettled .value:hover .valueLetter {
+    color: var(--lamp);
+    text-shadow: 0 0 52px rgba(255, 159, 67, 0.65);
+  }
   .valueListSettled .value:hover .valueTitle {
     color: #ffffff;
     text-shadow: 0 0 32px rgba(255, 159, 67, 0.55);
@@ -425,6 +446,7 @@
   .valueListSettled .value:hover .valueBody { color: rgba(255, 255, 255, 0.92); }
 
   .valueListSettled .value::after { transition-duration: 0.45s; }
+  .valueListSettled .valueLetter,
   .valueListSettled .valueTitle,
   .valueListSettled .valueBody { transition-duration: 0.35s; }
 }
@@ -453,7 +475,21 @@
 
   .value {
     --d: 0s;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 16px;
     padding: 22px 0 22px 26px;
+  }
+
+  .valueLetter {
+    grid-row: 1 / span 2;
+    font-size: 4.6rem;
+    margin-bottom: 0;
+  }
+
+  .valueTitle,
+  .valueBody {
+    grid-column: 2;
   }
 
   .value::before,
@@ -743,5 +779,39 @@
   .valueBody {
     font-size: 0.92rem;
     line-height: 1.55;
+  }
+}
+
+/* Small laptop windows: keep the values close to one screen. */
+@media (min-width: 992px) and (max-height: 719px) {
+  .valuesSection {
+    padding: 32px 0 24px;
+  }
+
+  .valuesSectionHead {
+    margin-bottom: 28px;
+  }
+
+  .valuesTitle {
+    font-size: clamp(2.2rem, 3.6vw, 3rem);
+  }
+
+  .value {
+    padding-top: 28px;
+    padding-bottom: 8px;
+  }
+
+  .valueLetter {
+    font-size: clamp(4rem, 6vw, 5.5rem);
+    margin-bottom: 4px;
+  }
+
+  .valueTitle {
+    margin-bottom: 10px;
+  }
+
+  .valueBody {
+    font-size: 0.92rem;
+    line-height: 1.5;
   }
 }

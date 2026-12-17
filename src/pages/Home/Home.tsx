@@ -519,7 +519,7 @@ const Home: React.FC = () => {
                 <div className={styles.missionLead}>
                   <h2 className={styles.missionTitle}>Driving Open Knowledge Across West Africa</h2>
                   <p className={styles.missionBody}>
-                    Open Foundation West Africa (OFWA) is a nonprofit that creates spaces where women participate, contribute, and lead in open knowledge ecosystems, from Wikipedia editing to open education and digital skills training.
+                    Open Foundation West Africa (OFWA) is a nonprofit that creates spaces where people participate, contribute, and lead in open knowledge ecosystems, from Wikipedia editing to open education and digital skills training.
                   </p>
                   <div className={styles.missionButtons}>
                     <Link className={styles.missionPrimaryBtn} to="/about">Our Full Story <ArrowRight size={16} /></Link>
